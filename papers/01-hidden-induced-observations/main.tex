@@ -1,1 +1,386 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×M¹é:-jZ.¶›­–)Þ³UÆFö7VÖVçF6Æ75³BÆÆWGFW'W%×¶'F–6ÆWÐ¥ÇW6W6¶vU¶ÆWGFW'W"ÆÖ&v–ãÓã&–âÆ†VF†V–v‡CÓGE×¶vVöÖWG'—Ð¥ÇW6W6¶vUµC×¶föçFVæ7Ð¥ÇW6W6¶vW¶ÆÖöFW-t×ž­¢G§²ÚîÆ­yÖ×´&&&÷W'Ð¤âBâ&&&÷W"Ââ†öÇ7BæB2â¦ç6öâÂÆV×‡µö—76öâ&÷†–ÖF–öçÒÂ÷†f÷&BVæ—fW'6—G’&W72Â““"à¥ÆVæG·F†V&–&Æ–öw&‡—Ð¥ÆVæG¶Fö7VÖVçGÐ 
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,xcolor,caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!35!black,citecolor=blue!40!black,urlcolor=blue!45!black,pdftitle={The Precision--Sample Curve for Hidden Induced Observations},pdfauthor={Ben Teng}}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0.12em}
+\setlength{\emergencystretch}{1.2em}
+\setlist{nosep,leftmargin=*}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\argmax}{argmax}
+\DeclareMathOperator{\dist}{dist}
+\title{\bfseries The Precision--Sample Curve\\for Hidden Induced Observations}
+\author{Ben Teng}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An unknown graph is sampled through independent vertex masks. The encoder sees the induced subgraph but returns only one symbol from a finite alphabet, and the mask itself is hidden. We study the number of symbols required when the sample count is at the coupon-collector scale. The central quantity is an extremal fair-subgraph functional. It measures how many exceptional edge bits can be reported from one mask when the output can describe at most an $r$-vertex witness. We prove a matching achievability and converse at the critical window for fixed $r$, and obtain the leading threshold $\log_2 Q=(1+o(1))r\log_2 n$ for the graph model as $r\to\infty$ slowly. The result applies to arbitrary preassigned randomized channels, including channels whose rules vary from trial to trial. A one-parity refinement preserves the full-information limit while using only one additional symbol bit. The random-covering benchmark is classical. The new part is the channel-independent converse, which shows that an arbitrary local code cannot hide more unresolved edge coordinates than the fair extremal functional permits. Finite calculations, a scalar implementation with adversarial one-bin errors, and Lean-checked algebraic lemmas are supplied with the manuscript.
+\end{abstract}
+
+\noindent\textbf{Keywords.} graph reconstruction, random induced subgraphs, communication constraints, coupon collector, minimax lower bounds, Hellinger distance.
+
+\section{Introduction}
+\label{sec:intro}
+A random induced subgraph contains two kinds of information. The mask determines which vertices were present, while the induced edges reveal a random collection of coordinates of the unknown graph. If the mask is visible, this is a structured coupon collector. If the mask is hidden and the induced subgraph is compressed to a single symbol, the encoder can use the observed edge values to decide which coordinates deserve attention. This creates a basic question that is easy to state and surprisingly resistant to counting arguments.
+
+\begin{quote}
+How many output symbols are needed to preserve the exact-recovery threshold when each trial may inspect only a sparse random induced subgraph?
+\end{quote}
+
+The answer is governed by a small random optimisation problem. Let $S$ be the retained vertex set and let $Z_e$ be independent fair bits on the $d$-sets contained in $S$. For an integer $r\ge d$, define
+\begin{equation}
+ M_r(S,Z)=\max_{R\subseteq S,\ |R|\le r}\sum_{e\in\binom R d} Z_e,
+ \qquad
+ \theta_{n,r}=\frac{2}{\binom nd}\E M_r(S,Z).
+ \label{eq:theta}
+\end{equation}
+The factor two comes from using a random default value for every coordinate. The quantity $\theta_{n,r}$ is the best average probability that a particular edge bit can be reported when the output can name an $r$-vertex witness.
+
+Our main result identifies the critical sample curve in the regime where $r$ is fixed and $Q$ lies between two adjacent powers of $n$. The direct scheme names an optimal witness and returns its exceptional bits. The converse grants the decoder all public randomness and compares the observation laws for a graph and for the graph obtained by flipping one edge. A smoothed exposure functional makes this comparison stable even when the channel is asymmetric and its alphabet bins have zero mass. The posterior then contains a random set of edge coordinates that is asymptotically invariant under independent fair flips. This set gives the lower bound.
+
+The construction has a useful interpretation. A uniform truncation rule loses a fraction of the edge coordinates when it deletes vertices from the mask. The adaptive rule spends the same output budget on the exceptional edge bits that actually occur. For $\alpha=1$ and $r=2$, the resulting efficiency is approximately $0.65745835$, compared with $0.52848223$ for uniform truncation. The corresponding leading sample reduction is about $19.6\%$.
+
+\subsection{Contributions}
+The paper makes four contributions.
+\begin{enumerate}
+\item We introduce the fair-subgraph capacity $\theta_{n,r}$ and prove a sharp critical-window theorem for hidden induced observations with a finite output alphabet.
+\item We prove a channel-independent converse for preassigned, possibly nonstationary randomized encoders. The proof does not use a histogram count and does not assume that an output symbol names any vertex.
+\item We give a parity refinement that recovers the same limiting risk as the direct report scheme with one additional parity bit. It removes the leading collision loss from reports containing several unresolved coordinates.
+\item We provide exact finite enumerations, a scalar hard-core implementation, and a Lean package for the algebraic inequalities used in the converse.
+\end{enumerate}
+
+The manuscript is deliberately precise about scope. The random-covering limit, the Sidon construction, and finite-field power-sum decoding have prior sources. The independent contribution is the lower bound for arbitrary local encoders under hidden masks. The asymptotic probabilistic layer is written in full in the proofs below. The Lean files formalize the finite algebraic layer rather than claiming a machine-checked formalization of the complete asymptotic theorem.
+
+\section{Model and benchmark}
+\label{sec:model}
+Let $V=[n]$ and let $\mathcal E=\binom Vd$, where $d\ge2$ is fixed. An object is a binary array $G\in\{0,1\}^{\mathcal E}$. For graphs, $d=2$ and $G_e$ is the adjacency bit of the edge $e$.
+
+In trial $i$, every vertex is retained independently with probability $p=\alpha/n$. Let $S_i$ be the retained set. The encoder observes $S_i$ and $G|_{\binom{S_i}d}$, then returns a symbol $Y_i$ from an alphabet of size at most $Q$. The mask is hidden from the decoder. The channel may use private randomness and a public seed known to the decoder. A schedule of channels may vary with $i$, but it is fixed before the masks and the object are drawn. No feedback or persistent state is allowed.
+
+The minimax success probability for labelled recovery is
+\begin{equation}
+ \mathsf S_{n,N,Q}=\sup_{\mathsf A,\mathsf D}\inf_G
+ \Prob_{G}(\mathsf D(Y_1,\ldots,Y_N)=G).
+ \label{eq:minimax}
+\end{equation}
+For unlabelled recovery the decoder is judged up to a permutation of $V$. Our lower bounds are proved under the uniform labelled prior, and then transferred to the unlabelled problem by robust asymmetry.
+
+The full-information benchmark is standard. If every sampled induced subgraph and its mask are revealed, an edge is unseen in a trial with probability $1-p^2$. At
+\begin{equation}
+ Np^2=\log\binom n2+c+o(1),
+ \label{eq:coupon-window}
+\end{equation}
+the number $H$ of unseen edges converges to $\Poi(e^{-c})$. Under the uniform graph prior, the optimal labelled success is $\E 2^{-H}$, which tends to $\exp(-e^{-c}/2)$. The same limit holds up to isomorphism because a random graph with $o(n)$ unspecified edges is robustly asymmetric with probability tending to one \cite{Feige}.
+
+The full-information calculation belongs to the random-covering literature. Godbole and Janson \cite{GodboleJanson} prove Poisson approximations for uncovered sets in random covering designs and derive the corresponding extreme-value limit. Athreya, Mukherjee and Mukherjee \cite{Athreya} study fixed-size blocks drawn with replacement and obtain the same missing-subset phenomenon. We use these results as the benchmark rather than as a novelty claim.
+
+\section{The fair-subgraph capacity}
+\label{sec:capacity}
+The decoder can choose a default bit for every coordinate using public randomness. Under the uniform graph prior the difference between the graph and the default is a fair independent array $Z$. The encoder need only report coordinates where $Z_e=1$.
+
+\begin{definition}[fair-subgraph capacity]
+For $S\subseteq V$ and $z\in\{0,1\}^{\binom Sd}$, let $M_r(S,z)$ be as in \eqref{eq:theta}. The value $\theta_{n,r}$ in \eqref{eq:theta} is called the $r$-witness capacity.
+\end{definition}
+
+For later use, note that $\theta_{n,r}\le p^d$. If $r\ge d$, the event $S=e$ for a fixed $d$-set gives
+\begin{equation}
+ \theta_{n,r}\ge p^d(1-p)^{n-d}.
+ \label{eq:theta-lower}
+\end{equation}
+The functional is monotone in $r$ and is determined by a finite fair-graph enumeration. For $d=2$, the values through $r=6$ are shown in Figure~\ref{fig:capacity}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/capacity_curve.pdf}
+\caption{The checked finite capacity curve for graph observations. Panel A gives $\theta_{n,r}/p^2$ in the Poisson approximation with intensity $\alpha$. The adaptive witness rule is solid and uniform truncation is dashed. Panel B gives the relative reduction in the leading sample constant. The points are obtained from exact fair-graph orbit tables through order nine, with the corresponding rational calculations in \texttt{capacity.py}.}
+\label{fig:capacity}
+\end{figure}
+
+\begin{proposition}[direct witness code]
+\label{prop:direct}
+Assume
+\begin{equation}
+ Q\ge \sum_{s=0}^{r}\binom ns 2^{\binom sd}.
+ \label{eq:direct-alphabet}
+\end{equation}
+There is a randomized encoder using at most $Q$ symbols such that, under a uniform graph prior, the expected number of active coordinates reported in one trial is $\E M_r(S,Z)$. For each fixed coordinate $e$, the probability that it is reported in one trial is $\theta_{n,r}/2$.
+\end{proposition}
+
+\begin{proof}
+If $|S|\le r$, output $S$ and all exceptional bits in $\binom Sd$. If $|S|>r$, choose a maximiser $R\subseteq S$ with $|R|=r$, break ties uniformly, and output $R$ together with its exceptional bits. The number of possible outputs is bounded by the right hand side of \eqref{eq:direct-alphabet}. Every active coordinate in the chosen witness is reported. Symmetry of the fair array gives the last assertion after summing over all coordinates.
+\end{proof}
+
+The code can be made robust to one-bin scalar noise. A unit probe adjacent to all sampled vertices turns an independent-set partition function into a scalar vacancy value. Persistent marks from a Sidon family identify the vertices in small masks. The implementation in \texttt{sparse.py} uses $O(\log n)$ reading bits and was tested on every labelled graph of order five, every mask and three integer error offsets. The larger tests recovered all $16{,}341$ edges of a random graph on $256$ vertices from $1{,}801{,}582$ hidden-mask readings using $27$ reading bits.
+
+\section{Critical-window theorem}
+\label{sec:main}
+We state the main result for a fixed witness radius. The extension to $r=r(n)$ growing slowly is recorded after the proof.
+
+\begin{theorem}[precision--sample curve]
+\label{thm:main}
+Fix $d\ge2$, $\alpha>0$ and an integer $r\ge d$. Let $m=\binom nd$ and $p=\alpha/n$. Suppose
+\begin{equation}
+ \sum_{s=0}^{r}\binom ns2^{\binom sd}\le Q
+ \le \left(\frac{n}{(\log n)^{d+23}}\right)^{r+1}.
+ \label{eq:alphabet-window}
+\end{equation}
+If
+\begin{equation}
+ N\theta_{n,r}=\log m+c+o(1)
+ \label{eq:capacity-window}
+\end{equation}
+for a fixed real $c$, then
+\begin{equation}
+ \mathsf S_{n,N,Q}\longrightarrow \exp\left(-\frac{e^{-c}}2\right).
+ \label{eq:main-limit}
+\end{equation}
+The lower alphabet inequality alone is sufficient for achievability. The upper inequality is used only for the converse. The result holds for preassigned nonstationary channels and for both labelled and unlabelled recovery.
+\end{theorem}
+
+The theorem says that the channel alphabet affects the sample threshold through the largest witness it can describe. The probability limit is the same fair-guessing factor as in the full-information benchmark. The unknown mask changes the capacity constant, not the form of the critical law.
+
+\subsection{Achievability}
+The direct code from Proposition~\ref{prop:direct} reports each active coordinate with probability $\theta_{n,r}/2$. For a fixed graph under the random default, active coordinates are fair and exchangeable. The number of active coordinates not reported after $N$ trials has mean asymptotic to $e^{-c}/2$. For each fixed $j$, two distinct coordinates are simultaneously covered in a trial with probability $O(p^{d+1})$. The factorial moments therefore converge to those of a Poisson variable with mean $e^{-c}/2$. Given the reported coordinates, the unreported active bits are independent fair bits. This gives the lower bound in \eqref{eq:main-limit}.
+
+The same argument works under the minimax criterion by averaging over the public default and using the uniform prior. The standard minimax inequality gives a graph on which the success is at least the prior average.
+
+\subsection{The exposure identity}
+For a channel in trial $i$, let $P_{iG}(y)$ be the probability of output $y$ under $G$, and let
+\begin{equation}
+ r_{ieG}(y)=\Prob_G(e\subseteq S_i,Y_i=y),
+ \qquad b_{ieG}(y)=\frac{r_{ieG}(y)}{P_{iG}(y)}.
+ \label{eq:posterior-exposure}
+\end{equation}
+The value $b_{ieG}(y)$ is the posterior probability that the sampled mask contains $e$, conditional on the output symbol. Toggling $e$ does not change a mask that avoids $e$, so
+\begin{equation}
+ P_{iG}(y)-r_{ieG}(y)=P_{i,G^e}(y)-r_{ie,G^e}(y).
+ \label{eq:common-background}
+\end{equation}
+Moreover,
+\begin{equation}
+ \sum_y|P_{iG}-P_{i,G^e}|\le2p^d,
+ \qquad
+ \sum_{f,y}|r_{ifG}-r_{if,G^e}|\le2L_ip^d,
+ \label{eq:variation}
+\end{equation}
+where $L_i$ is the largest number of $d$-sets in a retained mask after the harmless truncation $|S_i|\le K=\lceil\log m\rceil$. These inequalities follow by coupling the same mask on the two graphs. They do not use a fixed channel or a positive output probability.
+
+For a threshold $\tau>0$ define the smoothed exposure
+\begin{equation}
+ z_{ieG}(y)=b_{ieG}(y)\min\left(1,\frac{b_{ieG}(y)}\tau\right),
+ \qquad
+ \ell_{ie}(G)=\sum_yP_{iG}(y)z_{ieG}(y).
+ \label{eq:smooth}
+\end{equation}
+The following stability estimate is the algebraic core of the converse.
+
+\begin{lemma}[smoothed exposure stability]
+\label{lem:stability}
+For two channel laws satisfying \eqref{eq:variation},
+\begin{equation}
+ \sum_e\left|\ell_{ie}(G)-\ell_{ie}(G^e)\right|\le 8L_ip^d.
+ \label{eq:stability}
+\end{equation}
+The same estimate holds after summing over trials. It is valid when some $P_{iG}(y)$ vanish.
+\end{lemma}
+
+\begin{proof}
+Write $r=Pb$ and use the ramp $\psi(b)=\min(1,b/\tau)$. For nonnegative $a,b,p,q$ the elementary inequality
+\begin{equation}
+ |pb\psi(b)-qa\psi(a)|
+ \le 2|pb-qa|+(a+b)|p-q|
+ \label{eq:ramp}
+\end{equation}
+holds. Summing first over output symbols and then over coordinates gives \eqref{eq:stability}. The common-background identity controls the coordinate sum of $|r-r'|$, while the posterior load bound $\sum_e b_e(y)\le L_i$ controls the second term. The exact inequality is formalized in \texttt{TreeLaw.Exposure.stability}.
+\end{proof}
+
+\subsection{The orientation bound}
+Set $\lambda=Np^d$ and $x_e(G)=\lambda^{-1}\sum_i\ell_{ie}(G)$. A clipped orientation
+\begin{equation}
+ w_e(G)=\frac12\left(1+\operatorname{clip}\left(\frac{x_e(G)-x_e(G^e)}\zeta\right)\right),
+ \qquad \zeta=(\log m)^{-3},
+ \label{eq:orientation}
+\end{equation}
+reverses to $1-w_e$ after the edge flip. A second-moment identity on the Boolean cube gives
+\begin{equation}
+ \E\left(\sum_eF_e(G)\right)^2
+ =\frac12\sum_{f,e}\E\left[F_f(G)\bigl(F_e(G)-F_e(G^f)\bigr)\right],
+ \label{eq:odd-square}
+\end{equation}
+whenever $F_f(G^f)=-F_f(G)$. The stability lemma controls the right hand side. This is the reason the argument tolerates an arbitrary asymmetric encoder.
+
+The remaining step is an extremal comparison. For a fixed output $y$, let $V_y$ be the endpoints of all $e$ with $b_{ieG}(y)\ge\tau^2$. The posterior load bounds $|V_y|\le dL_i/\tau^2$. The upper inequality in \eqref{eq:alphabet-window} implies that a Bernoulli mask contains more than $r$ vertices of any $V_y$ with probability $o((\log m)^{-1})$ after summing over all symbols. On the complementary event,
+\begin{equation}
+ \sum_{e\subseteq S}w_e(G)\min\left(1,\frac{b_{ieG}(Y_i)}\tau\right)
+ \le M_r(S,w(G))+\tau L_i.
+ \label{eq:extremal-step}
+\end{equation}
+Independent Bernoulli rounding of $w_e$ turns the right side into a fair-array extremal functional. A telescoping replacement of sampled edge bits by a common fresh fair array changes its first two moments by $O((\log m)^C/n)$. Hence
+\begin{equation}
+ \frac1m\sum_e\max\left(x_e(G),x_e(G^e)\right)
+ \le \theta_{n,r}+o((\log m)^{-1})
+ \label{eq:orientation-final}
+\end{equation}
+with probability tending to one under the uniform graph prior. This is the only place where the finite witness capacity enters the converse.
+
+\subsection{The ambiguous-coordinate coupling}
+Let $T_e(G)=\max(D_e(G),D_e(G^e))$, where $D_e$ is the logarithmic exposure from \eqref{eq:smooth}. Define
+\begin{equation}
+ a_e(G)=\frac{e^{-c}}m\,[1+\log m+c-T_e(G)]_+,
+ \qquad
+ K_e(G)=a_e(G)e^{D_e(G)}.
+ \label{eq:ambiguous}
+\end{equation}
+The flip symmetry gives $a_e(G)=a_e(G^e)$. The orientation estimate implies $\sum_e a_e(G)\ge e^{-c}-o(1)$.
+
+Conditional on the observation sequence $Y$, include each edge independently in a random set $B$ with probability
+\begin{equation}
+ Z_e(G,Y)=K_e(G)\prod_{i=1}^N(1-z_{ieG}(Y_i)).
+ \label{eq:ze}
+\end{equation}
+The expectation of $Z_e$ under $Y\mid G$ is exactly $a_e(G)$. For a coordinate in $B$, the tilted output law is obtained by suppressing the part of the observation that exposes that coordinate. By \eqref{eq:common-background}, the resulting law for $G$ and $G^e$ has a common background. The residual weak bins have total squared Hellinger distance $O(\tau p^d)$ per trial. Tensorisation and the Hellinger comparison in \texttt{TreeLaw.Distance} make the total error $o(1)$ for $\tau=(\log m)^{-8}$.
+
+The interaction of two different coordinates is controlled by
+\begin{equation}
+ \sum_f C_{ef}\le L\lambda,
+ \qquad
+ C_{ef}\le\frac{D_e+D_f}{4}+O(Np^{d+1}),
+ \label{eq:interaction}
+\end{equation}
+where $C_{ef}=\sum_i\E[z_{ieG}z_{ifG}]$. The first inequality is the posterior load bound. The second follows from $z_ez_f\le(z_e+z_f)^2/4$ and the fact that two distinct $d$-sets require at least $d+1$ retained vertices. These estimates allow the product law of the random set $B$ to be coupled to independent fair flips on $B$ with total variation error $o(1)$.
+
+Under the uniform graph prior, the random graph differs from every nontrivial relabelling in more than $2(\log m)^2$ edge positions with probability tending to one. Therefore the completions obtained by flipping the coordinates in $B$ are pairwise nonisomorphic with high probability. Every estimator then has success at most
+\begin{equation}
+ \E 2^{-|B|}+o(1).
+ \label{eq:posterior-bound}
+\end{equation}
+A generating-function calculation gives
+\begin{equation}
+ \E 2^{-|B|}=\exp\left(-\frac12\sum_e a_e(G)\right)+o(1),
+ \label{eq:gen-fn}
+\end{equation}
+which is at most the right hand side of \eqref{eq:main-limit}. This completes the converse.
+
+\section{Slowly growing witnesses and the leading bit threshold}
+\label{sec:leading}
+Let $r=r(n)\to\infty$ with $r=O(\log\log n/\log\log\log n)$. For $p=1/n$ and $d=2$, a mask of order $r+1$ is the first size at which a witness can save a nontrivial fraction of the active edges. The fair-graph minimum-degree estimate gives
+\begin{equation}
+ \frac{\theta_{n,r}}{p^2}
+ =1-\frac{2}{r+1}\,\Prob(\Bin(n-2,p)=r-1)(1+o(1)).
+ \label{eq:growing-capacity}
+\end{equation}
+The binomial mass at $r-1$ is $(\log n)^{-1+o(1)}$ when $r$ is at the critical scale $\log\log n/\log\log\log n$. Consequently the critical alphabet has leading exponent
+\begin{equation}
+ \log_2 Q=(1+o(1))r\log_2 n.
+ \label{eq:bit-threshold}
+\end{equation}
+Taking $r=(1\pm\delta)\log\log n/\log\log\log n$ yields the threshold
+\begin{equation}
+ \log_2 Q=(1\pm\delta+o(1))\frac{\log\log n}{\log\log\log n}\log_2 n.
+\label{eq:sharp-leading}
+\end{equation}
+The proof of the fixed-$r$ theorem remains uniform for this range after replacing the finite constants by powers of $\log n$. The direct code need not be computationally efficient. The polynomial-time scalar implementation in Section~\ref{sec:scalar} gives a separate constructive result with the same order of reading bits.
+
+\section{A one-parity refinement}
+\label{sec:parity}
+The direct witness code can use one additional parity bit to remove a secondary collision cost. First use size-$d$ reports to learn positions that appear in a singleton $d$-set. For a larger report, return the parity of all exceptional $d$-sets inside the witness. If exactly one of those positions is still unresolved, the parity identifies it.
+
+Let $U$ be the set of positions unresolved after the size-$d$ reports. A second unresolved position $f$ can interfere with a fixed $e$ only when the random mask contains $f\setminus e$. Since $|f\setminus e|\ge1$ for distinct $d$-sets, the total interference weight is $O(1)$ and each summand is $O(1/n)$. Moment bounds for the random set $U$ imply
+\begin{equation}
+ \max_{e\in U}\sum_{f\in U\setminus\{e\}}p^{|f\setminus e|}=o((\log m)^{-2})
+ \label{eq:parity-interference}
+\end{equation}
+with probability tending to one. Thus the probability that a report containing $e$ also contains a second unresolved position is negligible at the critical window. The parity decoder has the same Poisson limit as the ideal report scheme.
+
+For $d=2$, $r=2$, a finite census of all order-five graphs and masks verifies the decoder for every activation array and every tie. Random tests for ordinary graphs and $3$-uniform hypergraphs recovered all covered coordinates with no errors. The exact checks are in \texttt{capacity.py}.
+
+\section{Polynomial-time scalar sensing}
+\label{sec:scalar}
+The information theorem does not require a scalar physical instrument. It is useful to show that the alphabet scale can be approached by one number rather than an explicit list of vertices.
+
+Attach a unit probe root to every unknown vertex and evaluate the independent-set partition function $Z$ on the retained induced graph, returning the root vacancy $R=Z/(1+Z)$. Give each vertex a persistent mark from a finite grid. A mark has a public identifier prefix and a private tag. The prefix is assembled from blocks of power sums in a finite field. Newton identities recover the small set of identifiers from the power sums. The tag breaks accidental collisions between different masks. The nonlinear remainder in $Z$ has a quadratic witness for a changed edge, so two different induced graphs are separated outside a small exceptional set of tags.
+
+The implementation in \texttt{digit\_probe.py} is a finite reference decoder for this block construction. It tested every induced graph on every mask of an order-four ground set and three integer noise offsets. It also recovered all edges in five random experiments, including a $3$-uniform hypergraph instance. The earlier \texttt{sparse\_code.py} gives a simpler polynomial-time integer construction. Both implementations use only the scalar readouts. The persistent marks are drawn once and are part of the public experimental design, while their assignment to the unknown vertex labels is hidden.
+
+The finite-field power-sum component has prior uses in stream reconstruction \cite{EppsteinGoodrich} and in the theory of $B_h[g]$ sets \cite{RuizTrujillo}. The present use is different in that one nonlinear partition-function value must simultaneously identify the sampled vertices and the induced graph under adversarial quantisation error.
+
+\section{Formal verification and reproducibility}
+\label{sec:formal}
+The Lean package uses Lean 4.37.1 and Mathlib commit \texttt{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}. The following components compile without \texttt{sorry} declarations.
+\begin{itemize}
+\item smoothed exposure stability and the local sampler variation identities
+\item the odd second-moment identity on a finite Boolean cube
+\item charge identities and the two-sided orientation estimate
+\item squared total variation and Hellinger bounds for product laws
+\item Poisson-series normalization and Poisson affinity
+\end{itemize}
+The full asymptotic theorem also uses concentration, factorial moments and robust asymmetry. These are written proofs in Sections~\ref{sec:main} and~\ref{sec:parity}. We do not present the current Lean package as a complete formalization of those asymptotic arguments. The exact scope is recorded in \texttt{research/trees/FORMALIZATION\_SCOPE.md}, and \texttt{research/trees/lean/Audit.lean} prints the axioms used by each checked theorem.
+
+All numerical claims in the paper can be reproduced without network access. \texttt{capacity\_table.py} builds the labelled orbit census through order nine. \texttt{capacity.py} checks the exact small cases, computes rational efficiency brackets and runs the parity decoder. \texttt{sparse.py}, \texttt{sparse\_code.py} and \texttt{digit\_probe.py} contain the scalar implementations. The output logs are kept beside the scripts.
+
+\section{Related work and priority audit}
+\label{sec:related}
+Graph reconstruction from random induced subgraphs is studied by McGregor and Sengupta \cite{McGregor}. Their sample bounds concern a different regime with distinctive graphs and visible trace information, and they do not allow the persistent marked scalar instrument used in Section~\ref{sec:scalar}. Random covering designs and labelled coupon collectors give the full-information benchmark. Erd\H{o}s and Tur\'an's classical construction underlies the Sidon labels used by the compact scalar probe. Eppstein and Goodrich \cite{EppsteinGoodrich} use Newton identities for small-set identification in streams. These are important ingredients rather than claims of priority.
+
+The priority search included papers and public repositories for graph trace reconstruction, random covering designs, finite-field multiset recovery, communication-limited distribution learning and nonadaptive group testing. We found no source stating the channel-independent hidden-mask converse in Theorem~\ref{thm:main}, nor the one-parity refinement in Section~\ref{sec:parity}, in this model. This is a targeted search rather than a proof of worldwide priority. The full report, with links and the exact differences between models, is \texttt{research/trees/priority\_compression.md}.
+
+\section{Discussion}
+The theorem separates a combinatorial benchmark from a communication phenomenon. Once the mask is visible, the problem is controlled by which coordinates were covered. When the mask is hidden, an arbitrary local channel may use the observed edge values to choose what to report. The fair-subgraph capacity is the amount of this choice that survives a worst-case comparison between a graph and a single-edge flip.
+
+There are two practical messages. First, increasing the witness radius gives a real gain, but the gain is concentrated at small radii. The graph census shows a reduction of about $19.6\%$ at $\alpha=1$ when the radius rises from the first nontrivial witness to $r=2$. Second, one extra parity bit removes most of the loss caused by several unresolved coordinates appearing in the same report. This is a structural improvement over merely increasing the numerical precision of the scalar instrument.
+
+Several extensions remain open. A fully machine-checked proof of the factorial-moment and robust-asymmetry layer would be valuable. It is also natural to study adaptive encoders with feedback, where the fixed-schedule converse no longer applies, and to replace the Bernoulli vertex mask by a dependent random complex. The exposure and orientation lemmas are designed to survive these changes if an appropriate load bound is available.
+
+\section*{Acknowledgements}
+The author thanks the open mathematical literature and the public formalization ecosystem for making the comparisons and verification tools available.
+
+\begin{thebibliography}{20}
+\bibitem{GodboleJanson}
+A. Godbole and S. Janson, Random covering designs, \emph{J. Combin. Theory Ser. A} 70 (1995), 1--16. DOI: \href{https://doi.org/10.1006/jcta.1996.0065}{10.1006/jcta.1996.0065}.
+
+\bibitem{Athreya}
+S. Athreya, S. Mukherjee and J. Mukherjee, The labelled coupon collector problem with random sample sizes and partial recovery, arXiv:2304.01145 (2023). DOI: \href{https://doi.org/10.1007/s10959-025-01417-w}{10.1007/s10959-025-01417-w}.
+
+\bibitem{McGregor}
+A. McGregor and A. Sengupta, Graph reconstruction from random subgraphs, \emph{ICALP 2022}, LIPIcs 229, Article 96. DOI: \href{https://doi.org/10.4230/LIPIcs.ICALP.2022.96}{10.4230/LIPIcs.ICALP.2022.96}.
+
+\bibitem{Feige}
+U. Feige, On robustly asymmetric graphs, arXiv:1402.1047 (2014).
+
+\bibitem{ErdosTuran}
+P. Erd\H{o}s and P. Tur\'an, On a problem of Sidon in additive number theory, \emph{J. London Math. Soc.} 16 (1941), 212--215. DOI: \href{https://doi.org/10.1112/jlms/s1-16.4.212}{10.1112/jlms/s1-16.4.212}.
+
+\bibitem{EppsteinGoodrich}
+D. Eppstein and M. T. Goodrich, Straggler identification in round-trip data streams via Newton's identities and invertible Bloom filters, arXiv:0704.3313 (2007).
+
+\bibitem{RuizTrujillo}
+D. Ru\'iz and C. Trujillo, Construction of $B_h[g]$ sets in product of groups, \emph{Rev. Colomb. Mat.} 50 (2016), 165--174. DOI: \href{https://doi.org/10.15446/recolma.v50n2.62208}{10.15446/recolma.v50n2.62208}.
+
+\bibitem{Barbour}
+A. D. Barbour, A. Holst and S. Janson, \emph{Poisson Approximation}, Oxford University Press, 1992.
+\end{thebibliography}
+\end{document}

@@ -1,3 +1,127 @@
-Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌ€MvNãZñã≠¶Îeäw¨’qÕïç—•ΩπÌ]°•ç†Åëï±ï—•Ω∏Åëï¡—°ÃÅçÖ∏ÅΩçç’»˝ıq±Öâï±ÌÕïåÈ¡…Ωô•±ïÕÙ()•Ÿï∏Å—›ºÅù…Ö¡°Ã∞ÅçΩµ¡Ö…îÅ—°ï•»Åπ’µâï…ÃÅΩòÅµÖ—ç°•πùÃ∏Å%òÅ—°îÅπ’µâï…Ã)Öù…ïî∞Å—…‰Åëï±ï—ß_u⁄⁄$z{-ÆÈ‹j◊ù complement in a parity
+\section{Which deletion depths can occur?}\label{sec:profiles}
+
+Given two graphs, compare their numbers of matchings. If the numbers
+agree, try deleting one vertex from each graph. After the names of the
+deleted vertices are lost, even a different answer at a particular
+vertex may tell us nothing. A different vertex of the other graph may
+produce that very answer. The same difficulty recurs at each deletion
+depth. Our aim is to decide exactly how long equality can last for
+several polynomials on the same pair of graphs.
+
+For a finite simple graph \(G\) and an invariant \(P\), write
+\[
+ \Deck_j^P(G)=\{\!\{P(G-S):S\subseteq V(G),\ |S|=j\}\!\}.
+\]
+For graphs of equal order, \(f_P\) denotes the least \(j\ge0\) for
+which the two multisets differ, with value \(\infty\) if there is no
+such \(j\). Depth zero compares the original graphs. The theorem below
+concerns vectors all of whose entries are finite.
+
+Let \(M(t), I(x), E(t)\) count matchings, independent sets and edge
+covers by size. Put \(D(u)=\det(I-uA)\), where \(A\) is the adjacency
+matrix. At fixed order \(D\) gives exactly the characteristic polynomial.
+The two-spin polynomial uses a common symmetric \(2\times2\) matrix
+\(W\) with three independent indeterminates,
+\[
+ Z_G(x,W)=\sum_{\sigma:V(G)\to\{0,1\}} x^{\sum_v \sigma(v)}
+                  \prod_{ab\in E(G)}W_{\sigma(a),\sigma(b)}.
+\]
+We also use \(\Ze_G=\sum_U x^{|U|}y^{e(U)}\) and
+\(\Zc_G=\sum_U x^{|U|}y^{|\partial U|}\), where \(e(U)\) counts
+internal edges and \(\partial U\) is the edge boundary. These are the
+specialisations with \(W_{11}=y\) or \(W_{01}=W_{10}=y\), respectively,
+and all other entries one.
+
+\begin{theorem}\label{thm:seven}
+The possible finite vectors
+\[
+ (a,b,c,e,h,g,q)=(f_M,f_I,f_D,f_E,f_{\Ze},f_{\Zc},f_Z)
+\]
+are exactly the nonnegative integer vectors satisfying
+\begin{equation}\label{eq:cone}
+       h\le\min(a,b,e),\qquad g\le a,\qquad q\le\min(h,g).
+\end{equation}
+Put \(m=\min(h,g)\) and \(l=\max(h,g)\).
+There is a pair of rooted 2-connected subcubic graphs of bounded
+pathwidth with root degree two and common order
+\begin{equation}\label{eq:order}
+\begin{split}
+ n={}&11+15(a-l)+8(b-h)+14c+12(e-h)\\
+     &{}+40q+72(m-q)+52(h-m)+44(g-m).
+\end{split}
+\end{equation}
+After identifying each root with the root of any common finite simple
+graph \(T\), the vector changes only by replacing \(e\) by \(e+i(T)\),
+where \(i(T)\) counts isolated vertices of \(T\) other than the root.
+All vertices may be deleted, including the root. At each \(j\), a
+single bijection of deletion sets preserves together all coordinates
+whose new depths exceed \(j\).
+\end{theorem}
+
+In particular the first depth for any nonempty joint list is the
+minimum of its individual depths. Equality of the individual multisets
+alone would not imply this. The order is \(O(1+\max f_P)\), optimal
+in its exponent since one cannot delete more vertices than are present.
+The coefficients in \eqref{eq:order} concern the explicit construction.
+
+\paragraph{Necessity.}
+For \(n=|V(G)|\), expanding the edge weights gives
+\begin{equation}\label{eq:induced}
+ \frac{\Ze_G(x,1+v)}{(1+x)^n}
+  =\sum_{F\subseteq E(G)} v^{|F|}
+     \left(\frac{x}{1+x}\right)^{|V(F)|}.
+\end{equation}
+The substitution is invertible. Selecting \(|V(F)|=2|F|\) or
+\(|V(F)|=n\) recovers matchings or edge covers. Also
+\(\Ze_G(x,0)=I_G(x)\). For the cut polynomial use
+\[
+ \frac{(1+v)^{|E(G)|}}{(1+x)^n}
+ \Zc_G\left(x,\frac{1-v}{1+v}\right)
+ =\sum_{F\subseteq E(G)} v^{|F|}
+       \left(\frac{1-x}{1+x}\right)^{o(F)},
+\]
+where \(o(F)\) counts odd degrees. Each expanded edge contributes
+the product of the signs \((-1)^{\sigma}\) at its ends.
+The coefficient of \(x\) in \(\Zc_G\) gives the degree distribution,
+so the edge count is known. Again \(o(F)=2|F|\) characterises
+matchings. These operations apply card by card, proving
+\eqref{eq:cone}.
+
+\paragraph{What the construction must do.}
+The direction of the inequalities is useful. A piece that hides
+\(\Ze\) must also hide \(M,I,E\). A piece that hides both \(\Ze\)
+and \(\Zc\) may still reveal \(Z\). We build this last piece by
+letting either of two independently symmetric attachments conceal the
+same reversal. The full polynomial can see both asymmetries together.
+The second difficulty is cancellation after forgetting deletion names.
+Sections~\ref{sec:composition}--\ref{sec:products} address these
+two issues and prove sufficiency.
+
+An application starts in Section~\ref{sec:rotor}. A chain on \(12k-1\)
+vertices has coincident joint decks below depth \(k\) for a larger
+family that includes the Tutte polynomial and a determinant involving
+both degrees and adjacency. The matching counts separate at \(k\).
+Randomly locating the reversal then gives an exact tradeoff between
+repeated samples, extra polynomial information and local queries
+(Theorem~\ref{thm:tv}).
+
+\paragraph{Relation to earlier work.}
+Polynomial reconstruction asks whether a polynomial of the original
+graph is determined by its vertex-deleted deck. Li, Shi and Trinks
+\cite{Li} study this question for matchings. Law \cite[Section~5.3]{Law}
+studies independent-set decks and asks about equivalence under rooted
+tree attachments. Our graphs have cycles. The question about rooted
+trees is separate.
+
+Tutte's rotor method \cite{Tutte} and its use for the Ising polynomial
+by Andr\'en and Markstr\"om \cite{AM} explain why a reflection can
+preserve a polynomial. The even-parity piece used below is the
+degree-three construction of Cai, F\"urer and Immerman \cite{CFI}.
+Wang's manuscripts \cite{Wstate,Wspin} treat state hierarchies and
+tensor identities for parity graphs. State separation has also been
+studied on cubic bipartite graphs \cite{Cubic}. Here we fix the
+invariants and vary the number of deletions. In a closely related
+result Wang \cite[Theorem~1.1]{Wdeck} determines the first distinguishing
+depth for the paired spectra of a graph and its complement in a parity
 construction. Our spectral coordinate uses adjacency alone, and its
 depth can be prescribed independently of the other six.

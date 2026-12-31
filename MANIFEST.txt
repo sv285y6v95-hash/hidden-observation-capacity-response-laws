@@ -1,6 +1,13 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×S¢Ö¥¢ëiºÙbë5Three Mathematical Papers release v1
+Three Mathematical Papers release v1
 Author: Ben Teng
 Date: 2026-12-31
 
 Paper I PDF: papers/01-hidden-induced-observations/main.pdf
-Paper I supplementç[h‘éì¶»§q«^uÉa¥ØÍ½ÕÉ”…É¡¥Ù•Ìè)…Éá¥ØµÍ½ÕÉ”¼ÀÄµ¡¥‘‘•¸µ¥¹‘Õ•µ½‰Í•ÉÙ…Ñ¥½¹Ì¹Ñ…È¹è)…Éá¥ØµÍ½ÕÉ”¼ÀÈµÉ•ÍÁ½¹Í”µ±…İÌ¹Ñ…È¹è)…Éá¥ØµÍ½ÕÉ”¼ÀÌµ‘•±•Ñ¥½¸µ‘•­Ì¹Ñ…È¹è(
+Paper I supplement: papers/01-hidden-induced-observations/supplement.pdf
+Paper II PDF: papers/02-response-laws/main.pdf
+Paper III PDF: papers/03-deletion-decks/main.pdf
+
+ArXiv source archives:
+arxiv-source/01-hidden-induced-observations.tar.gz
+arxiv-source/02-response-laws.tar.gz
+arxiv-source/03-deletion-decks.tar.gz

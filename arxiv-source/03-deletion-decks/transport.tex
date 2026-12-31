@@ -1,3 +1,119 @@
-Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌ◊Œ˙NãZñã≠¶Îeäw¨’qÕïç—•ΩπÌ5ΩŸ•πúÅÑÅ…ïŸï…ÕÖ∞ÅÖπêÅëï—ïç—•πúÅ•–ÅÖô—ï»ÅÖŸï…Öù•πùıq±Öâï±ÌÕïåÈçΩµ¡ΩÕ•—•ΩπÙ()qÕ’âÕïç—•ΩπÌ]°Ö–ÅÖ∏Å•π—Öç–Å¡•ïçîÅµ’Õ–Å°•ëïÙ)Å¡•ïçîÅ°ÖÃÅ—›ºÅΩ…ëïÀ^˚Í⁄$z{-ÆÈ‹j◊ùorption gives the bijection. Strictness requires the entire
+\section{Moving a reversal and detecting it after averaging}\label{sec:composition}
+
+\subsection{What an intact piece must hide}
+A piece has two ordered pairs of ports. Join consecutive pieces by
+two edges in order. A half-turn is an automorphism interchanging both
+pairs. A reversal interchanges the two strands at one end of a join.
+Suppose the contribution of a piece to a graph polynomial is a linear
+map \(T\) from right boundary data to left boundary data. Let \(Q\)
+interchange the two positions at a boundary. The same notation may
+be used for different boundary spaces.
+
+A half-turn gives \(QTQ=T\). To hide a reversal at either side of an
+intact piece we need
+\begin{equation}\label{eq:absorb}
+                     QT=T=TQ .
+\end{equation}
+The identity matrix illustrates the distinction. It commutes with a
+swap but passes the swap to the next boundary. We say that a piece
+\emph{absorbs} a reversal for an invariant when \eqref{eq:absorb}
+holds for its response, with arbitrary exterior data, including absent
+outside vertices.
+
+\begin{lemma}[Common transport]\label{lem:transport}
+Group the pieces into consecutive rounds. For invariant \(i\) suppose
+that each of the first \(t_i\) rounds contains an absorbing piece.
+Suppose too that every piece has a half-turn. Compare a chain to one
+with its left attachment reversed. A single involution on sets of
+\(j\) deleted vertices matches the values of every \(i\) with
+\(j<t_i\), provided the initial two strands can be interchanged while
+fixing any attached host.
+\end{lemma}
+\begin{proof}
+Take the first round containing no deleted piece vertex. When some
+\(t_i>j\), such a round occurs among the first \(j+1\). Interchange
+the initial strands and turn every piece in earlier rounds, carrying
+the deleted vertices with them. This leaves the set of hit rounds
+unchanged, hence gives an involution. The only residual reversal is at
+the intact round. For each pending invariant pass it through the
+intact pieces of that round to an absorber. No deleted vertex moves
+in this last step. If no invariant is pending use the identity.
+\end{proof}
+
+\subsection{A second moment on the boundary}
+At the predicted depth it is tempting to find one pair of differing
+cards. Such a comparison depends on a labelling. Instead we subtract
+the sums of squares over all cards. The small size of the resulting
+transfer comes from keeping only products of opposite symmetry.
+
+Work over a field of characteristic zero. A boundary space splits
+as \(V_+\oplus V_-\) under \(Q\). Write a column as \((e,o)\), and
+write a response in blocks
+\(T=\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)\).
+For any finite multiset \(\mathcal T\) closed under \(T\mapsto QTQ\),
+the mixed tensor transforms by
+\begin{equation}\label{eq:mixed}
+ \sum_{T\in\mathcal T}(Ce+Do)\otimes(Ae+Bo)
+ =\sum_{T\in\mathcal T}(Do\otimes Ae+Ce\otimes Bo).
+\end{equation}
+Indeed the other two terms change sign under conjugation. The right
+side is linear in \(o\otimes e\). This identity works with any odd
+dimension and, on an already split module, with any bilinear test of
+the tensor. For a fixed conjugation orbit of size one, the off-diagonal
+blocks vanish in our field.
+
+For the present chains \(Q\) swaps \(01,10\) in the order
+\(00,01,10,11\). An optional fifth coordinate is fixed. Put
+\[
+ d=(0,1,-1,0)^\top,\quad
+ S(a,b,c)^\top=(a,b,b,c)^\top,\quad
+ P(x_0,x_1,x_2,x_3)^\top=(x_0,(x_1+x_2)/2,x_3)^\top.
+\]
+Append a zero to \(d\) and extend \(S,P\) by the identity when
+necessary. Thus \(Y=SPY+d(d^\top Y)/2\). Define
+\begin{align}
+ \Psi(Y)&=(d^\top Y)PY,\nonumber\\
+ \Kh(\mathcal T)&=\tfrac12\sum_{T\in\mathcal T}
+  \left((d^\top Td)PTS+(PTd)(d^\top TS)\right).\label{eq:K}
+\end{align}
+Equation \eqref{eq:mixed} says
+\(\sum_{T\in\mathcal T}\Psi(TY)=\Kh(\mathcal T)\Psi(Y)\).
+In a singleton family commuting with \(Q\), the second summand in
+\eqref{eq:K} vanishes.
+
+\begin{proposition}[Composition]\label{prop:composition}
+Suppose exactly \(k\) specified pieces absorb the reversal for a
+given row. At depth \(k\), take one deletion in each specified piece
+and none elsewhere. Omit any classes of these choices already paired
+by a value-preserving bijection. Suppose the remaining choices form
+independent families at the two ends and in every middle piece. Let
+\(\mathcal T_j\) be the resulting middle families, closed under
+conjugation, and write \(\Kh_j=\Kh(\mathcal T_j)\).
+Write \(H_L=\sum_X\Psi(X)\), \(H_R=\sum_Y\Psi(Y)\) for the end families.
+If the initial join contributes \(F\), with \(QFQ=F\), the difference
+of the full deck sums of squares is
+\begin{equation}\label{eq:moment}
+ \Delta=(d^\top Fd)\ H_L^\top S^\top F S\
+                    \Kh_1\cdots\Kh_N H_R .
+\end{equation}
+A nonzero value at even one specialisation proves strict separation.
+\end{proposition}
+\begin{proof}
+Every deletion set missing a specified piece pairs by transport to
+the first missed one. The rule preserves the missed pieces, even if
+others have several deletions. The remaining sets hit each specified
+piece once. For a fixed left response \(X\) and incoming right response
+\(Y'\), the two card values are
+\[
+      (PX)^\top S^\top FS(PY')
+       \ \pm\ (d^\top X)(d^\top Fd)(d^\top Y')/4 .
+\]
+Subtract the two squares. Summing over \(X\), then applying
+\eqref{eq:K} to the right family successively, gives \eqref{eq:moment}.
+Two equal multisets would give identical sums of squares.
+\end{proof}
+
+Thus the two checks for a construction have different roles.
+Absorption gives the bijection. Strictness requires the entire
 contraction in \eqref{eq:moment} to survive. Nonzero local matrices
 alone do not suffice.

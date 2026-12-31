@@ -1,2 +1,292 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíçžõN‹Z–‹­¦ëeŠw¬Õq‘½Õµ•¹Ñ±…ÍÍlÄÁÁÐ±±•ÑÑ•ÉÁ…Á•Éuí…ÉÑ¥±•ô)qÕÍ•Á…­…•m±•ÑÑ•ÉÁ…Á•È±µ…É¥¸ôÄ¸ÀÉ¥¸±¡•…‘¡•¥¡ÐôÄÑÁÑuí•½µ•ÑÉåô)qÕÍ•Á…­…•mPÅuí™½¹Ñ•¹ô)qÕÍ•Á…­…•í±µ½‘•Ëž;ÖÚ$z{-®éÜj×f above and in the main manuscript. It does not refer to a complete machine-checked formalization of the asymptotic probability layer.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!35!black,citecolor=blue!40!black,urlcolor=blue!45!black,
+pdftitle={Supplementary proof details for the precision--sample curve},pdfauthor={Ben Teng}}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0.12em}
+\setlength{\emergencystretch}{1.2em}
+\setlist{nosep,leftmargin=*}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\binomd}[1]{\binom{#1}{d}}
+\title{\bfseries Supplementary Proof Details\\for the Precision--Sample Curve}
+\author{Ben Teng}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}
+\small This document supplements \emph{The Precision--Sample Curve for Hidden Induced Observations}. It expands the proof bookkeeping and records exactly which finite inequalities are formalized in Lean and which asymptotic steps remain written probability arguments.
+\end{center}
+
+\section{Notation and the probability experiment}
+Let $V=[n]$, let $\mathcal E=\binom Vd$, and put $m=|\mathcal E|$ and $p=\alpha/n$. A labelled object is $G\in\{0,1\}^{\mathcal E}$. In trial $i$, a mask $S_i$ contains every vertex independently with probability $p$. A preassigned channel $A_i$ receives $S_i$ and the restriction $G|_{\binom{S_i}d}$ and returns a symbol $Y_i$ in a set of size at most $Q$. All random seeds used by the channel are included in the probability space. The decoder is given the public seeds but not the masks.
+
+For a $d$-set $e$, write $G^e$ for the object obtained by flipping $G_e$. The minimax problem is lower bounded by the Bayes problem under the uniform prior on $G$. This reduction is used only for the converse. The achievability construction is symmetrized by an independent public default array, so its average success is the same for every fixed object.
+
+We truncate masks at $K=\lceil\log m\rceil$. The probability that a trial has $|S_i|>K$ is at most $\exp(-cK\log K)$ for a constant depending on $\alpha$. Since the critical regime has $N=O(m\log m)$, the total variation cost of replacing every such mask by the empty mask is $o(m^{-10})$ after increasing the harmless constant in $K$. We work with the truncated experiment below and suppress this error.
+
+\section{The direct witness code}
+For $S\subseteq V$ and a fair array $z\in\{0,1\}^{\binom Sd}$ define
+\[
+ M_r(S,z)=\max_{R\subseteq S,\ |R|\le r}\sum_{e\in\binom Rd}z_e,
+ \qquad
+ \theta_{n,r}=\frac{2}{m}\E M_r(S,Z),
+\]
+where $Z$ is an independent fair array and $S$ has the Bernoulli vertex law. The factor $2$ is the reciprocal of the probability that a fixed coordinate is active relative to the random default.
+
+\begin{proposition}[alphabet count and exposure]
+If
+\[
+ Q\ge\sum_{s=0}^{r}\binom ns2^{\binom sd},
+\]
+there is a randomized encoder whose output describes a maximizing witness and its active flags. For every fixed $e\in\mathcal E$ its one-trial reporting probability, conditional on $G_e$ being active, is $\theta_{n,r}$. 
+\end{proposition}
+\begin{proof}
+If $|S|\le r$, report $S$ and the active flags on $\binom Sd$. If $|S|>r$, choose a maximizing $r$-subset, breaking ties by an independent uniform index, and report that subset and its flags. There are at most the displayed number of outputs. Under the fair default, the active array is invariant under every coordinate permutation. Summing the number of active coordinates in the chosen witness and then averaging over coordinates gives $m\theta_{n,r}/2=\E M_r(S,Z)$.
+\end{proof}
+
+For fixed $r$, let $T_e$ be the indicator that active coordinate $e$ has not been reported in any of $N$ trials. Two distinct coordinates occur in one mask together with probability $O(p^{d+1})$. For fixed $j$, the joint probability that $j$ active coordinates remain unreported is therefore
+\[
+ (1-j\theta_{n,r}+o(N^{-1}))^N
+ =m^{-j}e^{-jc+o(1)}
+\]
+when $N\theta_{n,r}=\log m+c+o(1)$. Summing over ordered $j$-tuples gives factorial moments converging to $(e^{-c}/2)^j$. Hence the number of unreported active coordinates converges to $\Poi(e^{-c}/2)$. Conditional on the reports, those coordinates are independent fair bits. This proves the direct limit $\exp(-e^{-c}/2)$.
+
+\section{Exposure algebra for an arbitrary schedule}
+Fix a trial $i$, an object $G$, and an output symbol $y$. Define
+\[
+ P_{iG}(y)=\Prob_G(Y_i=y),\qquad
+ r_{ieG}(y)=\Prob_G(e\subseteq S_i,Y_i=y),qquad
+ b_{ieG}(y)=\frac{r_{ieG}(y)}{P_{iG}(y)},
+\]
+with $b_{ieG}(y)=0$ when $P_{iG}(y)=0$. The posterior load bound is
+\[
+ \sum_{e\in\mathcal E}b_{ieG}(y)\le L,
+ \qquad L=\binom Kd,
+\]
+because the conditional expectation of the number of sampled $d$-sets is at most $L$.
+
+\begin{lemma}[common background]
+For every $e$ and $y$,
+\[
+ P_{iG}(y)-r_{ieG}(y)=P_{i,G^e}(y)-r_{ie,G^e}(y).
+\]
+\end{lemma}
+\begin{proof}
+Couple the two experiments with the same mask and the same private channel seed. On masks avoiding $e$, the induced observations under $G$ and $G^e$ coincide. The left side is exactly the mass of the event $(Y_i=y,e\not\subseteq S_i)$, and the same event has the same mass under the flipped object.
+\end{proof}
+
+A mask containing $e$ has probability $p^d$. Coupling the same mask under $G$ and $G^f$ therefore gives
+\[
+ \sum_y|P_{iG}(y)-P_{i,G^f}(y)|\le 2p^d,
+\qquad
+ \sum_{e,y}|r_{ieG}(y)-r_{ie,G^f}(y)|\le 2Lp^d. \tag{2.1}
+\]
+The second inequality sums the possible sampled coordinates in the truncated mask.
+
+For $\tau>0$, set $\psi_\tau(u)=\min(1,u/\tau)$ and
+\[
+ z_{ieG}(y)=b_{ieG}(y)\psi_\tau(b_{ieG}(y)),
+ \qquad
+ \ell_{ie}(G)=\sum_yP_{iG}(y)z_{ieG}(y).
+\]
+The ramp estimate below is the only analytic operation needed to pass through zero output bins.
+
+\begin{lemma}[ramp estimate]
+For nonnegative $a,b,p,q$,
+\[
+ |pb\psi_\tau(b)-qa\psi_\tau(a)|
+ \le 2|pb-qa|+(a+b)|p-q|. \tag{2.2}
+\]
+\end{lemma}
+\begin{proof}
+Insert and subtract $pb\psi_\tau(a)$, use that $u\mapsto u\psi_\tau(u)$ is $2$-Lipschitz on $[0,\infty)$, and then use $pb\le pb\psi_\tau(b)+p\tau$ only in the direction that increases the right hand side. The same calculation with the roles of $(p,b)$ and $(q,a)$ interchanged yields the displayed symmetric form.
+\end{proof}
+
+\begin{proposition}[smoothed stability]
+For a single trial and any flip $f$,
+\[
+ \sum_e|\ell_{ie}(G)-\ell_{ie}(G^f)|\le 8Lp^d. \tag{2.3}
+\]
+\end{proposition}
+\begin{proof}
+Apply (2.2) with $pb=r_{ieG}$ and $qa=r_{ie,G^f}$, sum over $e,y$, and use (2.1). The terms involving $b+a$ are bounded by the posterior load on each side. The convention $b=0$ on a zero bin makes the calculation valid without dividing by a positive lower bound for $P$.
+\end{proof}
+
+The finite algebra in this section is formalized in the exposure and local-exposure modules of the Lean package. The Lean statements use finite sums and nonnegative real numbers and make no asymptotic assumption.
+
+\section{Orientation and the fair extremal comparison}
+Put $\lambda=Np^d$, $H_e(G)=\sum_i\ell_{ie}(G)$, and
+\[
+ x_e(G)=H_e(G)/\lambda,
+ \quad
+ w_e(G)=\frac12\left(1+\clip\left(\frac{x_e(G)-x_e(G^e)}\zeta\right)\right),
+ \quad \zeta=(\log m)^{-3}.
+\]
+Then $w_e(G^e)=1-w_e(G)$. Define
+\[
+ F_e(G)=w_e(G)x_e(G)-w_e(G^e)x_e(G^e).
+\]
+The identity $F_e(G^e)=-F_e(G)$ makes $F_e$ an odd Boolean-cube function.
+
+\begin{lemma}[odd-square identity]
+For any family $F_e$ with $F_e(G^e)=-F_e(G)$,
+\[
+ \E\left(\sum_eF_e(G)\right)^2
+ =\frac12\sum_{f,e}\E\left[F_f(G)\bigl(F_e(G)-F_e(G^f)\bigr)\right]. \tag{3.1}
+\]
+\end{lemma}
+\begin{proof}
+Expand the square and average the summand indexed by $(f,e)$ with its value after the $f$-flip. The diagonal contribution is included in the same formula because the $f$-flip reverses $F_f$.
+\end{proof}
+
+By the stability proposition and the $1/\zeta$ Lipschitz constant of the clipped orientation,
+\[
+ \sum_e\E|w_e(G)-w_e(G^f)|=O(L/\zeta).
+\]
+Applying (3.1), Cauchy--Schwarz, and the bound $0\le x_e\le1$ gives
+\[
+ \E\left[\left(\sum_eF_e\right)^2\right]=O(mL/\zeta).
+\]
+Consequently, with probability $1-o(1)$ under the uniform graph prior,
+\[
+ \sum_e\max\{x_e(G),x_e(G^e)\}
+ \le 2\sum_ew_e(G)x_e(G)+o(m/\log m). \tag{3.2}
+\]
+
+For a symbol $y$, let $V_y$ be the set of vertices incident with an edge $e$ whose posterior exposure satisfies $b_{ieG}(y)\ge\tau^2$. Since the posterior load is at most $L$, $|V_y|\le dL/\tau^2$. The upper alphabet condition
+\[
+ Q\le\left(n/(\log n)^{d+23}\right)^{r+1}
+\]
+implies, by a union bound, that the probability a Bernoulli mask contains more than $r$ vertices of any $V_y$ is $o((\log m)^{-1})$ after summing over symbols and trials. On the complementary event,
+\[
+ \sum_{e\subseteq S}w_e(G)\psi_\tau(b_{ieG}(Y_i))
+ \le M_r(S,w(G))+\tau L. \tag{3.3}
+\]
+For $d\ge8$, the pointwise error is instead bounded after expectation by $\tau m p^d=O(\tau)$, which is smaller than the displayed scale.
+
+Independently round $w_e(G)$ to Bernoulli variables $B_e$ with means $w_e(G)$. The first and second moments of $M_r(S,B)$ can be coupled to those of $M_r(S,Z)$, with $Z$ a fresh fair array. A single replacement of an outside edge bit changes an orientation weight only when the replacement edge and the tested edge occur in a common mask. Two distinct $d$-sets require at least $d+1$ retained vertices, so the total replacement error is $O((\log n)^C/n)$. The resulting comparison is
+\[
+ \E_{S,B}M_r(S,B)=\E_{S,Z}M_r(S,Z)+o((\log m)^{-1}). \tag{3.4}
+\]
+Combining (3.2)--(3.4) gives the orientation bound
+\[
+ \frac1m\sum_e\max\{x_e(G),x_e(G^e)\}
+ \le \theta_{n,r}+o((\log m)^{-1}). \tag{3.5}
+\]
+The finite odd-square and variation inequalities are checked in the orientation and local-exposure modules. The coupling and moment replacement in (3.4) are written probability arguments.
+
+\section{The ambiguous-coordinate coupling}
+Let
+\[
+ D_e(G)=-\sum_{i=1}^N\log(1-\ell_{ie}(G)),
+ \quad T_e(G)=\max\{D_e(G),D_e(G^e)\},
+\]
+and define
+\[
+ a_e(G)=\frac{e^{-c}}m[1+\log m+c-T_e(G)]_+,
+ \quad K_e(G)=a_e(G)e^{D_e(G)}.
+\]
+The flip symmetry of $T_e$ gives $a_e(G)=a_e(G^e)$. The orientation bound implies
+\[
+ \sum_ea_e(G)\ge e^{-c}-o(1). \tag{4.1}
+\]
+Conditional on $(G,Y)$, include $e$ in a random set $B$ with probability
+\[
+ Z_e(G,Y)=K_e(G)\prod_i(1-z_{ieG}(Y_i)). \tag{4.2}
+\]
+Taking expectation over $Y\mid G$ and using independence across trials yields $\E[Z_e\mid G]=a_e(G)$.
+
+For a fixed $e$, suppressing the $e$-exposing part of each output changes the trial law to
+\[
+ P^e_{iG}(y)=\frac{P_{iG}(y)(1-z_{ieG}(y))}{1-\ell_{ie}(G)}.
+\]
+By the common-background identity, both $P^e_{iG}$ and $P^e_{i,G^e}$ are perturbations of the same law
+\[
+ R_{ie}(y)=\frac{P_{iG}(y)-r_{ieG}(y)}{1-p^d}.
+\]
+The discarded weak-bin mass is at most $2\tau$ times the common-background mass. Centering that discarded mass gives a squared Hellinger error $O(\tau p^d)$ per trial. Tensorisation gives an $O(\sqrt{\tau\lambda})$ total variation error. This is $o(1)$ for $\tau=(\log m)^{-8}$.
+
+For two coordinates $e\ne f$, put
+\[
+ C_{ef}=\sum_i\sum_yP_{iG}(y)z_{ieG}(y)z_{ifG}(y).
+\]
+The posterior load gives $\sum_fC_{ef}\le L\lambda$. Since $uv\le(u+v)^2/4$ and two distinct coordinates require at least $d+1$ sampled vertices,
+\[
+ C_{ef}\le (D_e+D_f)/4+O(Np^{d+1}). \tag{4.3}
+\]
+These estimates control the change in the Bernoulli parameters of all $f\ne e$ when the $e$-coordinate is toggled. The mixed products that arise in telescoping are bounded by the larger endpoint exponent, so no extra square-root loss appears.
+
+\begin{proposition}[posterior invariance on $B$]
+The joint law of $(G,Y,B)$ restricted to $e\in B$ changes by $o(1)$ in total variation when $G_e$ is flipped and the bit $G_e$ is independently resampled fair. This holds after summing over all $e$.
+\end{proposition}
+\begin{proof}[Proof bookkeeping]
+The prior and $a_e$ are flip invariant. Replace the output sequence by the common-background product law $R_e$ at cost $O(\sqrt{\tau\lambda})$ per active coordinate. Under $R_e$, compare the remaining Bernoulli parameters one coordinate at a time. The first term in the parameter difference is the flip variation of $a_f$, whose sum is $O(L\lambda/m)$. The second term is bounded by (4.3) and the posterior-load inequality. Multiplication by $a_e\le C\log m/m$ and summation over $e$ gives $O((\log m)^C/\sqrt m)+o(1)$. The Bernoulli product kernel is contractive in total variation. This proves the claim.
+\end{proof}
+
+After the independent fair resampling, the bits in $B$ are conditionally independent fair bits. The uniform graph is robustly asymmetric against changes on $O((\log m)^2)$ edges with probability $1-o(1)$. The usual permutation union bound supplies this event. Thus all completions indexed by subsets of $B$ are pairwise nonisomorphic, and any estimator has success at most
+\[
+ \E[2^{-|B|}]+o(1). \tag{4.4}
+\]
+
+\section{Generating function and the critical limit}
+Let
+\[
+ F(t)=\E_{Y\mid G}\prod_e(1-tZ_e(G,Y)),\qquad 0\le t\le1.
+\]
+Differentiating and replacing the law with the corresponding $e$-tilted common-background law gives
+\[
+ |F'(t)+\nu F(t)|=o(1),
+ \qquad \nu=\sum_ea_e(G). \tag{5.1}
+\]
+The terms in which two coordinates interact are bounded by (4.3), while the terms with the same coordinate contribute $O(\sum_ea_e^2)=o(1)$. Since $F(0)=1$, integration of (5.1) gives
+\[
+ F(1/2)=\exp(-\nu/2)+o(1). \tag{5.2}
+\]
+Using (4.1), the upper bound is $\exp(-e^{-c}/2)+o(1)$. The lower bound from the direct witness code has the same limit. The labelled Bayes result transfers to the minimax statement by the standard prior inequality. Robust asymmetry transfers it to unlabelled recovery.
+
+\section{Slowly growing witnesses and parity}
+For $d=2$, $p=1/n$, and $r\to\infty$ slowly, the finite witness count gives
+\[
+ \frac{\theta_{n,r}}{p^2}=1-\frac{2}{r+1}\Prob(\operatorname{Bin}(n-2,p)=r-1)(1+o(1)).
+\]
+The error terms in Sections 3 and 4 remain uniform for $r=O(\log\log n/\log\log\log n)$ after replacing fixed constants by polylogarithmic powers. The alphabet count is
+\[
+ \log_2Q=(1+o(1))r\log_2n.
+\]
+This extension is an ordinary uniformity argument and is not part of the Lean development.
+
+The one-parity decoder first uses size-$d$ reports to identify coordinates that occur alone. For the unresolved set $U$, define
+\[
+ D_e(U)=\sum_{f\in U\setminus\{e\}}p^{|f\setminus e|}.
+\]
+A fixed-moment estimate for the unresolved coupon process gives
+\[
+ \max_{e\in U}D_e(U)=o((\log m)^{-2})
+\]
+with high probability. A parity report containing $e$ and no interfering unresolved coordinate therefore has the same probability as a clean direct report up to $o(1/N)$. Summing over the $O(m)$ coordinates at the critical window gives the same Poisson limit. The exact finite checks for $d=2,r=2$ are in `capacity.py`.
+
+\section{Formalization boundary and reproducibility}
+The Lean package builds with Lean 4.37.1 and the pinned Mathlib commit recorded in the repository manifest. It contains no \texttt{sorry} declarations in the imported project files. The checked components are the ramp identity, local sampler variation, the Boolean-cube odd-square identity, charge and two-sided exposure identities, squared total variation and Hellinger product bounds, Poisson-series normalization, and Poisson affinity. The coupling in (3.4), factorial-moment convergence, the robust-asymmetry union bound, and the slowly growing uniformity argument remain written proofs. This boundary is deliberate and is stated in the main manuscript.
+
+The numerical claims are reproduced by the capacity, orbit-census, digit-probe, and scalar-decoder scripts. The order-nine census and all exact finite checks are retained in the repository logs. The source package includes the Lean files, build logs, and the priority audit. No external upload is performed by this local preparation.
+
+\section*{Submission note}
+The main paper and this supplement should be submitted together when a venue permits supplementary proofs. If a venue requires one file, append this document after the bibliography and retain the explicit formalization boundary. The word ``proved'' in the main theorem refers to the written proof above and in the main manuscript. It does not refer to a complete machine-checked formalization of the asymptotic probability layer.
 \end{document}

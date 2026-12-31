@@ -1,4 +1,81 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×^»N‹Z–‹­¦ëeŠw¬Õq‘½Õµ•¹Ñ±…ÍÍlÄÁÁĞ±±•ÑÑ•ÉÁ…Á•Éuí…ÉÑ¥±•ô)qÕÍ•Á…­…•m±•ÑÑ•ÉÁ…Á•È±µ…É¥¸ôÄ¸ÀÕ¥¸±¡•…‘¡•¥¡ĞôÄÑÁÑuí•½µ•ÑÉåô)qÕÍ•Á…­…•mPÅuí™½¹Ñ•¹ô)qÕÍ•Á…­…•í±µ½‘•Ë]:îÚ$z{-®éÜj×nput{profile}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,xcolor,caption,array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!32!black,citecolor=blue!42!black,
+ urlcolor=blue!45!black,pdftitle={Prescribing the First Distinguishing Deletion Depth of Graph Polynomials},pdfauthor={Ben Teng}}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0.14em}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 4pt}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.13}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Zc}{Z^\partial}
+\newcommand{\Ze}{Z^e}
+\newcommand{\Cov}{E}
+\newcommand{\mat}[1]{\mathsf{#1}}
+\newcommand{\Deck}{\mathcal D}
+\newcommand{\Kh}{\mathcal K}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\TV}{TV}
+\raggedbottom
+\widowpenalty=8500
+\clubpenalty=8500
+\title{\bfseries Prescribing the First Distinguishing Deletion Depth\\
+of Graph Polynomials}
+\author{Ben Teng}
+\date{}
+\input{spin_data}
+\input{edge_data}
+\begin{document}
+\maketitle
+\begin{abstract}
+Delete \(j\) vertices of a graph in every possible way, evaluate a
+polynomial on each remaining graph, and forget which vertices were
+deleted. At what value of \(j\) can two graphs first be told apart?
+We characterise all finite vectors of answers for seven graph
+polynomials, including the matching, independence, adjacency and
+edge-cover polynomials. The necessary inequalities from polynomial
+specialisation suffice. Every admissible vector is realised by two
+2-connected subcubic graphs of bounded pathwidth and linear order.
+The conclusion persists under attachment to any common rooted graph,
+with an explicit correction for isolated vertices.
+
+An intact piece of a chain hides the reversal of two attachments.
+To prove that the reversal becomes visible at the predicted depth, we
+compute a difference of second moments over the entire deck. A second
+chain gives an exact testing law for repeated random induced subgraphs
+with local coordinates and adaptive neighbourhood queries. For signless
+Laplacian walk counts, a pair of missing vertices can first reveal the
+reversal at length five.
+\end{abstract}
+
+\paragraph{Scope and priority.}
+The four-slot transport mechanism has close public precedents in spin-response and limb-exchange constructions. This paper therefore places its independent claims on the graph-polynomial deletion profile, the host-uniform first-failure certificates, and the exact local testing law. It does not claim that every exchange identity or every transfer lemma is new in isolation.
+
+\medskip
+\noindent\textbf{Keywords.} Polynomial decks, reconstruction, matching
+polynomial, two-spin model, graph rotors, random induced subgraphs.
+
+\bigskip
+\tableofcontents
+\clearpage
+\input{profile}
 \input{transport}
 \input{letters}
 \input{products}

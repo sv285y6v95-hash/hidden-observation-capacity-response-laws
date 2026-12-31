@@ -1,5 +1,7 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛ­“¢Ö¥¢ëiºÙbë5# The precision--sample curve for hidden induced observations
+# The precision--sample curve for hidden induced observations
 
 Ben Teng's standalone manuscript and reproducibility package.
 
-The main statement is th×­­¢G§²ÚîÆ­y×F–öâÂf7F÷&–ÂÖÖöÖVçBÆ–Ö—BÂæBw&‚7–ÖÖWG'’&wVÖVçB&VÖ–âw&—GFVâ&öög2æB&RÆ—7FVBW‡Æ–6—FÇ’–âF†RÖçW67&—Bw2fW&–f–6F–öâ6V7F–öâà
+The main statement is the fixed-channel and preassigned-schedule theorem for random induced observations. `paper/precision/main.pdf` is generated from `main.tex`; exact finite checks are in `research/trees/capacity.py` and `capacity_table.py`.
+
+The Lean files in `research/trees/lean` formalize the finite algebraic layers used in the proof: smoothed exposure stability, local sampler variation, the orientation second moment, charge identities, Hellinger bounds, and Poisson affinity. The asymptotic concentration, factorial-moment limit, and graph asymmetry argument remain written proofs and are listed explicitly in the manuscript's verification section.

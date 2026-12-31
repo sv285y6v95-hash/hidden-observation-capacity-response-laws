@@ -1,6 +1,22 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíßS¢Ö¥¢ëiºÙbë5# Submission checklist
+# Submission checklist
 
 ## Completed locally
 
 - English title, abstract, keywords, author line, theorem numbering and references
-- Independent manuscrÛm¢G§²ÚîÆ­y×v†WF†W"Fò7V&Ö—BW"’v—F‚F†R7WÆVÖVçB2öæRf–ÆR÷"26W&FR7WÆVÖVçF'’ÖFW&–À¢Òç’W‡FW&æÂWÆöBFò%†—bÂv—D‡V"÷"¦÷W&æÀ 
+- Independent manuscript boundary for each of the three papers
+- Main PDF and source for each paper
+- Expanded supplementary proof for Paper I
+- Vector figures retained for Paper III
+- PDF page count, bookmarks, links and embedded fonts checked
+- First-page visual inspection for all newly built documents
+- Lean and Python verification rerun after packaging
+- Search for common AI-trace strings returned no hits in manuscript source or package documentation
+- ZIP integrity test passed
+
+## Still requires Ben Teng's approval
+
+- Choice of target journal for each paper
+- Final author statement, funding statement and conflict statement if required by the venue
+- Human rereading of every theorem and citation against the underlying source
+- Decision about whether to submit Paper I with the supplement as one file or as separate supplementary material
+- Any external upload to arXiv, GitHub or a journal

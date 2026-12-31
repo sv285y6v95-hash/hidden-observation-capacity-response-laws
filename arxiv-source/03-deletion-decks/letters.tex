@@ -1,3 +1,201 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíßn=N‹Z–‹­¦ëeŠw¬ÕqÍ•Ñ¥½¹í¥¡ĞÁ¥••Ì™½ÈÍ•Ù•¸Á½±å¹½µ¥…±Íõq±…‰•±íÍ•ŒéÁ¥••Íô()A±…”„¡…¥¸‰•Ñİ••¸Ñİ¼¥‘•¹Ñ¥…°•¹‘Ìp¡p¤°•… „ÑÉ¥…¹±”)p ÀÄÉp¤İ¥Ñ „Á•¹‘…¹Ó}xöÚ$z{-®éÜj×ctivity. Every degree is at most three. Bags containing successive
+\section{Eight pieces for seven polynomials}\label{sec:pieces}
+
+Place a chain between two identical ends \(C\), each a triangle
+\(012\) with a pendant edge \(23\) and ordered ports \(0,3\).
+Subdivide each strand of the first join once, and connect the two new
+vertices to a new root. All later joins are direct. Interchange only
+the two attachments of the left end to obtain the second graph.
+This also specifies the pair for an empty chain. There are eleven
+vertices outside the middle pieces.
+
+We use the following eight letters. An entry lists the rows for which
+the intact letter absorbs a reversal. The proof of strictness will in
+particular rule out any extra rows.
+\begin{center}
+\begin{tabular}{@{}llcl@{}}\toprule
+Letter & Absorbs & Letter & Absorbs\\\midrule
+\(\mat M_{15}\)&\(M\) & \(\mat U_{40}\)& \(M,I,E,\Ze,\Zc,Z\)\\
+\(\mat I_8\)&\(I\) & \(\mat J_{72}\)& \(M,I,E,\Ze,\Zc\)\\
+\(\mat D_{14}\)&\(D\) & \(\mat Z_{52}\)& \(M,I,E,\Ze\)\\
+\(\mat E_{12}\)&\(E\) & \(\mat P_{44}\)& \(M,\Zc\)\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{Reading the depth vector}
+In round \(j\), starting at 1, first use \(\mat U\) if \(j\le q\),
+then \(\mat J\) for \(q<j\le m\), \(\mat Z\) for \(g<j\le h\), or
+\(\mat P\) for \(h<j\le g\). These ranges are disjoint. If none applies,
+start with an empty round. In the order \(\mat M,\mat I,\mat D,\mat E\),
+append a small letter whenever its depth is at least \(j\) and its row
+has yet to occur in this round. Stop at the largest prescribed depth.
+By \eqref{eq:cone} every row is absorbed exactly once in each required
+round and nowhere later. This gives \eqref{eq:order}.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{figures/schedule.pdf}
+ \caption{A schedule for \((4,3,2,3,2,3,1)\). The four rounds are
+ \(\mat{UD},\mat{JD},\mat{PIE},\mat M\), in a chain of order 230.
+ Each filled position gives the letter that absorbs that row. At depth
+ two, \(M,I,E,\Zc\) still agree together.}\label{fig:schedule}
+\end{figure}
+
+This schedule is smallest among words in the eight letters with these
+absorption counts. Indeed the number of \(\mat U\)'s is \(q\). If
+\(t\) letters are \(\mat U\) or \(\mat J\), the counts of
+\(\mat J,\mat Z,\mat P,\mat M\) must be
+\(t-q,h-t,g-t,a-h-g+t\) respectively. The other three counts are fixed.
+Increasing \(t\) by one saves \(52+44-72-15=9\) vertices, and the
+schedule attains \(t=m\). This is a restricted size comparison.
+
+\subsection{The four small letters}
+All labels here are local, starting from zero. We abbreviate an edge
+by its two digits when both labels are below ten.
+Ordered ports are given as a left pair followed by a right pair.
+For \(\mat M\) and \(\mat E\) we list the smaller neighbours of each
+vertex with at least one smaller neighbour. Thus \(8:1\) specifies
+the edge \(\{1,8\}\).
+\begin{align*}
+ \mat M\ (6,7,8,9):\quad
+ &7:0,\quad 8:1,\quad 9:2,3,\quad 10:4,5,\\
+ &11:0,2,6,\quad12:1,4,6,\quad13:3,5,7,\quad14:0,2,8.\\
+ \mat E\ (4,9,5,8):\quad
+ &5:0,\quad 6:1,\quad 7:0,2,\quad8:1,3,\quad9:2,4,\\
+ &10:3,4,6,\quad11:2,3,5.
+\end{align*}
+The letter \(\mat I\) has ports \((0,3,1,2)\) and edges
+\(04,05,14,16,25,27,36,37,47\).
+
+For \(\mat D\) start with three pairs \((0,1),(2,3),(4,5)\).
+Vertices \(6,7,8,9\) are the even words \(000,011,101,110\)
+in order. A word \(w\) is joined to \(2i+w_i\) for \(i=0,1,2\).
+Call this ten-vertex graph \(F_{10}\). Any two pairs can be flipped
+together by adding the corresponding even word to the word labels.
+Attach a copy of \(C\) by two edges in order to the last pair.
+Use \((0,1,2,3)\) as ports. This gives \(\mat D\).
+
+For \(\mat M,\mat I,\mat E\) the half-turns, in image order from zero, are
+\[
+\begin{array}{l}
+ (11,3,14,1,5,4,7,6,9,8,10,0,13,12,2),\\
+ (3,2,1,0,7,6,5,4),\qquad (1,0,10,11,9,8,7,6,5,4,2,3).
+\end{array}
+\]
+For \(\mat D\) flip the first two pairs. For a binary response with
+this symmetry the only additional equality required for absorption
+is equality of the entries \((01,01)\) and \((01,10)\).
+For edges we prescribe the outside selection bits and include only
+internal weights. For spins we prescribe the spins at the internal ports.
+For \(D\) the corresponding entries are principal minors omitting the
+indicated vertices, by the five-coordinate rule of
+Section~\ref{sec:spectral}.
+
+The two entries for each small letter have the following common
+coefficient lists, starting in degree zero:
+\[
+\begin{array}{cl}
+ \mat M&(1,14,73,176,197,89,10)\\
+ \mat I&(0,0,1,1)\\
+ \mat D&(1,0,-14,-2,70,18,-153,-50,143,46,-51,-12,4)\\
+ \mat E&(0,0,0,0,0,1,36,236,597,786,609,291,85,14,1).
+\end{array}
+\]
+Here and below short finite checks are specified by their summation
+rules. For \(\mat M\) delete the already matched ports and use the
+recurrence that leaves the last vertex free or matches it to one
+available neighbour, multiplying by \(t\) in the latter case. For
+\(\mat I\) sum \(x^{|S|}\) over independent sets giving the required
+port bits. For \(\mat D\) expand the two determinants by rows. For
+\(\mat E\) let \(A\) be the two already covered ports. Inclusion--exclusion
+on uncovered vertices gives
+\(\sum_{A\subseteq S\subseteq V}(-1)^{|V|-|S|}(1+t)^{e(S)}\).
+These four calculations are also checked from the edge lists in Lean.
+
+\subsection{Squares and the role of the parity piece}\label{sec:squares}
+We need three two-terminal graphs. Terminals are ordered \(r,s\).
+\begin{center}
+\begin{tabular}{@{}ccl@{}}\toprule
+Graph & \((r,s)\) & Edges\\\midrule
+\(B_8\)&\((4,5)\)&\(03,04,07,14,15,16,25,26,27,36,37\)\\
+\(B_9\)&\((3,5)\)&\(04,05,08,15,16,18,26,27,37,38,47\)\\
+\(B_{11}\)&\((0,1)\)&\(05,06,15,17,26,28,37,39,48,49,79,
+(4,10),(5,10),(6,10)\)\\
+\bottomrule\end{tabular}
+\end{center}
+
+Place four corners \(L_0,R_0,L_1,R_1\) in cyclic order. For each
+\(i,j\in\{0,1\}\) put a separate copy of \(B\) between \(L_i,R_j\).
+For \(i=j\) add the edge \(L_i r\) and the two-edge path
+\(s\,m_{ij}\,R_j\). For \(i\ne j\) interchange \(r,s\).
+The four corners themselves are the ports, ordered \(L_0,L_1,R_0,R_1\).
+Using \(B_8,B_{11},B_9\) gives \(\mat U,\mat Z,\mat P\), respectively.
+
+For \(\mat J\) start with \(\mat U\). Join a new vertex \(h_0\)
+to \(m_{00},m_{11}\) and \(h_1\) to \(m_{01},m_{10}\). Add a copy of
+\(F_{10}\), with edges from \(h_0,h_1\) to its first pair in order.
+Attach \(B_{11}\) to its second pair and \(B_9\) to its third pair,
+each by two edges in order. This places a single parity piece in
+the centre of the square and uses \(40+2+10+11+9=72\) vertices.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{figures/selector.pdf}
+ \caption{The common square and the extra attachments for \(\mat J\).
+ \textbf{a} Arrows point from terminal \(r\) to terminal \(s\) inside
+ a copy of \(B\). The edges of the graph are undirected.
+ \textbf{b} The four midpoints of the \(B_8\) square feed two vertices
+ and then the first pair of \(F_{10}\). The other two pairs each have
+ a two-terminal attachment.}\label{fig:J}
+\end{figure}
+
+Why does this work? For each bridge \(B\) form the signed sum
+\[
+ L_B(X,Y,V)=\sum_{S\subseteq V(B)}
+   (\one_{r\in S}-\one_{s\in S})X^{|S|}Y^{e(S)}V^{|\partial S|}.
+\]
+The following identities involve at most \(2^{11}\) terms each:
+\begin{equation}\label{eq:bridges}
+ L_{B_8}(X,Y,V)=L_{B_{11}}(X,Y,1)=L_{B_9}(X,1,V)=0.
+\end{equation}
+One exact way to check each zero is to count the triples
+\((|S|,e(S),|\partial S|)\) with just \(r\) or just \(s\) present,
+dropping the appropriate coordinate. Use the index \(k+16e+256c\)
+for a triple, or \(k+16e\) or \(k+16c\) for a pair. Sum \(4096\)
+to the power of the index over each class and compare the two integers.
+Every count is smaller than 4096. The Lean certificate implements
+these sums. Since \(|E(B)|-e(S)-|\partial S|\) counts edges with both
+ends out of \(S\), the first identity gives full two-spin symmetry.
+
+All three bridges have \(M(B-r)=M(B-s)\) by the same matching
+recurrence as above. For \(B_8,B_{11}\), \eqref{eq:bridges} also
+gives \(\Ze(B-r)=\Ze(B-s)\) by considering sets avoiding one terminal.
+Use \eqref{eq:induced} to recover the covers of these two graphs.
+With \(r\) covered from outside, the internal sum is
+\(E(B)+E(B-r)\), by separating the cases where \(r\) is internally
+covered or left uncovered. This proves the required cover symmetry.
+
+Interchanging either pair of corners reverses the four bridge
+orientations in the square rule. For each listed row the relevant
+two-terminal table is symmetric. One can therefore interchange
+the attachments on either side. In \(\mat J\) the same interchange
+also swaps \(h_0,h_1\). The first pair of \(F_{10}\) can be flipped
+together with whichever other pair carries a symmetric bridge.
+For \(M\) either works, for \(I,E,\Ze\) use \(B_{11}\), and for
+\(\Zc\) use \(B_9\). No such symmetry has been imposed for the full
+spin model. Its nonzero contribution is checked below. The simultaneous
+half-turn preserves all orientations and fixes the entire central
+addition pointwise.
+
+\paragraph{Graph structure.}
+The small letters and the three bridges are 2-connected, as one can
+check by deleting each vertex in the displayed lists and growing the
+component of any remaining vertex along the edges. The same test works
+for the four squares. Each port has internal degree at most two.
+The cap \(C\) has a spanning path between its ports. Thus the two
+joins between consecutive pieces and the surviving segments of the end
+paths keep the chain connected after any one vertex is removed,
+including when there are no middle pieces. Subdivision of a joining
+edge and addition of a root with two distinct neighbours preserve
+2-connectivity. Every degree is at most three. Bags containing successive
 pieces and their connecting vertices give a path decomposition of
 bounded width.

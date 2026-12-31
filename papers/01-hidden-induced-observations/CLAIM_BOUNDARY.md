@@ -1,5 +1,12 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíß­Ó¢Ö¥¢ëiºÙbë5# Claim boundary for peer review
+# Claim boundary for peer review
 
 | Claim | Evidence in package | Status |
 |---|---|---|
-| Direct witness code reaches the fair-subgraph capacity | PrÛ­í¢G§²ÚîÆ­y×2fW&–f–VBÀ§Â'6öÇWFRv÷&ÆGv–FR&–÷&—G’Â&–÷&—G’VF—BÂæ÷B6Æ–ÖVBÀ§Â66WFæ6R'’'F–7VÆ"¦÷W&æÂÂ7V&Ö—76–öâ6¶vRÂæ÷B6Æ–ÖVBÀ
+| Direct witness code reaches the fair-subgraph capacity | Proposition in `main.tex`, exact finite checks | Written proof plus finite checks |
+| Critical-window limit for fixed witness radius | Main theorem and supplementary Sections 3--5 | Written asymptotic proof |
+| Converse covers arbitrary preassigned nonstationary channels | Exposure identity, orientation bound, ambiguous-coordinate coupling | Main candidate contribution, written proof |
+| One-parity refinement preserves the critical limit | Main Section 7, supplement Section 6, finite decoder tests | Written asymptotic proof plus finite tests |
+| Slowly growing witness bit threshold | Main Section 6 and supplement Section 6 | Uniformity argument, not Lean formalized |
+| Lean verifies the full asymptotic theorem | `FORMALIZATION_SCOPE.md` | Not claimed. Only finite algebraic layer is verified |
+| Absolute worldwide priority | Priority audit | Not claimed |
+| Acceptance by a particular journal | Submission package | Not claimed |

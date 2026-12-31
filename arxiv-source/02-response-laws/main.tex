@@ -1,3 +1,240 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíó}úN‹Z–‹­¦ëeŠw¬Õq‘½Õµ•¹Ñ±…ÍÍlÄÁÁÐ±±•ÑÑ•ÉÁ…Á•Éuí…ÉÑ¥±•ô)qÕÍ•Á…­…•m±•ÑÑ•ÉÁ…Á•È±µ…É¥¸ôÄ¸ÀÉ¥¸±¡•…‘¡•¥¡ÐôÄÑÁÑuí•½µ•ÑÉåô)qÕÍ•Á…­…•mPÅuí™½¹Ñ•¹ô)qÕÍ•Á…­…•í±µ½‘•ËÍ·êÚ$z{-®éÜj× A family of tree-based models for phylogenetic inference, \emph{Annals of Applied Statistics} 6 (2012), 1--24.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,xcolor,enumitem,caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!35!black,citecolor=blue!40!black,urlcolor=blue!45!black,
+pdftitle={Response Laws, Nested Observations, and Reconstruction of Rooted Graphs},pdfauthor={Ben Teng}}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0.12em}
+\setlength{\emergencystretch}{1.2em}
+\setlist{nosep,leftmargin=*}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathsf M}
+\newcommand{\I}{\mathsf I}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\title{\bfseries Response Laws, Nested Observations,\\and Reconstruction of Rooted Graphs}
+\author{Ben Teng}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A response law records the value of a graph polynomial after a random mask has been retained, while forgetting the mask itself. This paper develops an inverse theory for two common response mechanisms, the matching and independent-set partition functions. The first part gives exact recursive inverse laws for weighted rooted trees. The response support alone determines the unique smallest realization under generic activities, and the full atom masses recover heterogeneous survival probabilities. The second part identifies a general reason why one response is sometimes insufficient. For any finite antimatroid, two nested observations reconstruct every feasible set exactly if and only if the joint support induces a partial order and each principal upper-set mass squares under independent sampling. The criterion yields an explicit reconstruction algorithm for connected rooted graphs. A one-observation star construction proves a sharp obstruction even when every feasible state has a distinct numerical label. We finish with a controlled-root protocol for arbitrary connected graphs, including a finite-sample and a minimax critical-window analysis. The paper states the overlap with existing limb-exchange and spin-response constructions explicitly and treats the abstract response algebra as an organizing framework rather than a priority claim by itself.
+\end{abstract}
+
+\noindent\textbf{Keywords.} response laws, matching polynomial, independence polynomial, antimatroids, rooted graph reconstruction, partition functions, random masks.
+
+\section{Introduction}
+A local response can hide more structure than a local picture. Suppose an unknown rooted graph is sampled by retaining vertices independently, and the observer receives a scalar partition-function value of the retained root component. The observer sees a probability law, not the sampled set. Which part of the graph is still recoverable?
+
+This question sits between three familiar settings. Polynomial reconstruction keeps a multiset of values indexed by deleted vertices. Statistical inverse problems keep a distribution but usually assume that the hidden state space is known. Graph partition functions provide algebraic recurrences, but a single evaluation may identify several nonisomorphic objects. The difficulty is the loss of the mask label.
+
+The main idea of this paper is to separate two tasks that are often mixed together. First recover the finite state space encoded by the response atoms. Then recover the transition probabilities on that state space. For a rooted tree, the response recurrence makes both tasks explicit. For a general accessible family of feasible sets, one additional nested observation supplies the missing order information. The square-mass identity is the bridge between the probability law and set inclusion.
+
+The results are organized around four statements.
+\begin{enumerate}
+\item A recursive inverse law recovers weighted rooted trees from the response support and atom masses. It applies to matching and independent-set responses.
+\item Algebraically independent activities force the smallest realization to be unique. The support-only statement is separate from the probability statement and remains valid when survival probabilities are unknown.
+\item For every finite antimatroid, two nested observations are sufficient exactly under a partial-order and square-mass condition. The proof gives an algorithm, not only an identifiability criterion.
+\item One response cannot suffice in general. Explicit weighted stars produce nonisomorphic trees with the same single response law and injective state labels.
+\end{enumerate}
+
+The goal is a usable theory rather than a new name for a standard tensor identity. The response algebra packages the recurrence, while the genuinely new information is carried by the nested-observation criterion and its graph reconstruction consequence. Existing four-slot exchanges and spin-response constructions are discussed in Section~\ref{sec:related}.
+
+\section{Model and response laws}
+Let $T$ be a finite rooted tree. Each nonroot edge $e$ has an activity $a_e>0$, and each nonroot vertex is retained independently with probability $p_e\in(0,1)$. A retained set $S$ is feasible when the induced subgraph on $S$ together with the root is connected. The response is a scalar $R(S)$ determined by the root component.
+
+For the matching model, write $Z_\M(T[S])$ for the weighted matching partition function. For the independent-set model, write $Z_\I(T[S])$ for the weighted independent-set partition function. We use the root vacancy or unmatched ratio
+\[
+ R_\M(S)=\frac{Z_\M(T[S]\setminus\{r\})}{Z_\M(T[S])},
+ \qquad
+ R_\I(S)=\frac{Z_\I(T[S]\setminus\{r\})}{Z_\I(T[S])}.
+\]
+The response law is the finite measure
+\[
+ \mathcal L_T=\sum_{S\text{ feasible}}\Prob(S)\,\delta_{R(S)}.
+\]
+When all response values are distinct, the support of $\mathcal L_T$ is a labelled copy of the feasible-set family and the atom masses are visible. The inverse problem is harder when values collide, so the first theorem is formulated directly in terms of atoms and recurrence factors.
+
+If $u$ is a child of $v$, let $Y_{v\to u}$ denote the child message entering $v$. In the matching model the message is a fractional-linear transform of $Y_{u\to v}$, and in the independent-set model it is a complementary fractional-linear transform. The root response is obtained by multiplying or adding the child contributions according to the model. This is the only local algebra needed below.
+
+\section{Recursive inverse laws for rooted trees}
+\subsection{Support and mass recursion}
+For a rooted tree with child branches $T_1,\ldots,T_k$, define the branch response law $\nu_j$ after conditioning on the child being retained. The root law has a neutral atom from the empty mask and one atom for every nonempty combination of child states. The neutral atom is important because it identifies the normalization before any child is activated.
+
+\begin{proposition}[support recursion]
+Assume that the response values of the child branches are known in their original multiplicative or additive coordinates. The root support is obtained by applying the model recurrence to one choice from each child support, with the empty choice allowed in every branch. Conversely, the root support determines the multiset of child supports up to permutation whenever the activities are algebraically independent over $\Q$.
+\end{proposition}
+\begin{proof}
+The forward direction is the tree recurrence. For the converse, start from the neutral atom. In the matching model, the smallest nonneutral differences from the neutral value are the one-child signals after a fractional-linear normalization. In the independent-set model, apply the same argument to $1-R$ so that the one-child signal again appears linearly. A multi-child atom has a support equal to a sum, respectively a product, of signals from distinct branches. Algebraic independence prevents a one-child signal from being represented by a nontrivial combination of signals from other branches. Grouping atoms by the set of indecomposable signals therefore recovers the child partition. Recurse on each group.
+\end{proof}
+
+\begin{theorem}[weighted rooted-tree inverse]
+For either the matching or independent-set response, a generic weighted rooted tree is determined by its response support and atom masses. The support determines the unique smallest rooted realization. Once the realization is fixed, the atom masses determine every edge activity and every retention probability.
+\end{theorem}
+\begin{proof}
+The support recursion recovers the child supports at every node and terminates at leaves. The number of algebraically independent activities is the number of nonroot edges, so a competing realization with fewer vertices cannot generate the same response field. Equality at the smallest size forces independence on the competing side as well, and the same indecomposable grouping recovers the same rooted topology. For masses, the branch atom corresponding to a single active child is a rational function of its activity and survival probability. The neutral mass gives the normalization. Dividing the single-child mass by the corresponding conditional child mass recovers the survival parameter, and the recurrence then recovers the activity. Induction from the leaves to the root completes the reconstruction.
+\end{proof}
+
+The word ``generic'' has a precise algebraic meaning here. For each pair of topologies and each bounded order, failure of the grouping argument is contained in a finite union of proper algebraic subsets of the activity space. The theorem therefore holds outside a countable union of proper algebraic sets. The rational examples in the accompanying scripts are tests and are not used as a substitute for this statement.
+
+\subsection{A shared activity and marked laws}
+The independent-activity hypothesis is convenient rather than essential. If several branches share a common activity $t$, mark each active contribution by an auxiliary variable $U$. The marked root generating polynomial factors into terms linear in $U$ with constants determined by the neutral probabilities. Equality of the marked polynomial recovers the branch factors even when unmarked response values collide. For a rational activity with numerator $c$, congruence modulo $c$ in the matching model and first-order congruence modulo $c^2$ in the independent-set model separate the neutral state from the active states when the branching number is at most $c$.
+
+\section{The nested-observation theorem}
+The tree inverse uses a recurrence specific to rooted trees. The next theorem isolates the part that only uses the geometry of feasible sets.
+
+\begin{definition}[finite antimatroid]
+A family $\F$ on a finite ground set $E$ is an antimatroid when it contains $\varnothing$, is union closed, and is accessible in the sense that every nonempty feasible set can lose one element and remain feasible. The feasible sets form the hidden state space.
+\end{definition}
+
+Let $X$ and $Y$ be independent random masks with strictly positive probability on every subset of $E$. Let $\core(S)$ be the union of all feasible subsets of $S$. Let $r$ be a response map on feasible sets, and observe
+\[
+ U=r(\core(X)),\qquad V=r(\core(X\cap Y)).
+\]
+The data are the joint support of $(U,V)$ and its atom masses.
+
+For a response value $u$, define the principal upper event
+\[
+ A_u=\{S\in\F:r(S)\succeq u\},
+\]
+where $u\succeq v$ means that $(u,v)$ occurs in the joint support. Let
+\[
+ a_u=\Prob(\core(X)\in A_u),\qquad b_u=\Prob(\core(X)\in A_u,\ \core(X\cap Y)\in A_u).
+\]
+
+\begin{theorem}[square-mass criterion]
+\label{thm:square}
+Assume that $r$ is path-separating. Then the feasible-set labels are recovered exactly from two nested observations if and only if
+\begin{enumerate}
+\item the relation induced by joint support is a partial order, and
+\item $b_u=a_u^2$ for every principal upper event.
+\end{enumerate}
+When these conditions hold, the order, the cover relation, the element columns, and the retention probabilities are all reconstructible from the observed law.
+\end{theorem}
+
+\begin{proof}
+If every feasible set has a distinct label, the joint support relation is inclusion. The event $A_u$ is the event that a fixed feasible set is contained in the mask. Independence of $X$ and $Y$ gives $b_u=a_u^2$.
+
+Conversely, assume the two conditions. The square identity says that whenever two independent masks both fall in $A_u$, their intersection also falls in $A_u$. Hence each $A_u$ is closed under intersection. Suppose $r(C)\succeq r(D)$. Choose an element $v\in C$ and an inclusion-minimal feasible path $P\subseteq C$ ending at $v$. Both $P$ and $D$ lie in the upper event determined by $r(P)$. Their intersection therefore lies in that event. Its core is contained in $P$. Path separation forces the response of this core to equal the response of $P$, which implies $P\subseteq D$. Repeating over the elements of $C$ gives $C\subseteq D$. Thus the support relation is the feasible-set order and labels are recovered.
+
+A cover $A\lessdot B$ adds exactly one element. Opposite sides of all diamonds identify which covers add the same element. Union closure guarantees that two additions of the same element can be connected through a chain of diamonds. This recovers one binary incidence column for each ground element. Distinct columns are separated along a maximal chain. Finally, for a cover $A\lessdot B$ adding $v$, the ratio of the upper and lower principal masses gives the retention probability of $v$. Repeating over the cover graph recovers all probabilities.
+\end{proof}
+
+\begin{remark}
+The criterion is exact for the stated iid nested experiment. It does not claim robustness under rounded response values, finite sample estimation, or arbitrary dependent masks. Those require separate error bounds.
+\end{remark}
+
+\section{Connected rooted graphs as an application}
+Let $G$ be a finite connected simple graph with a distinguished root $r$. The feasible sets are the vertex subsets $S$ for which the induced graph on $S\cup\{r\}$ is connected. They form an antimatroid. For positive vertex activities, the root response in the matching or independent-set model is path-separating.
+
+To see the last point, restrict all activities outside an induced root path to zero. Along the path the root response is a composition of injective fractional-linear maps. Extending the path changes the final free ratio strictly. Therefore two different feasible paths have different response values for generic activities. The square-mass criterion now applies.
+
+\begin{corollary}[graph reconstruction from two nested response laws]
+A connected rooted simple graph with positive generic activities is determined, up to rooted isomorphism, by the joint response law of two independent masks and their intersection. The reconstruction is finite and explicit.
+\end{corollary}
+
+The algorithm first reconstructs the feasible-set order from joint support and square masses. It then obtains the distance level of each vertex as the smallest cardinality of a feasible set containing it. Choose a shortest feasible path to a vertex at each level. If $u$ is one level shallower than $v$, then $uv$ is an edge exactly when $v$ can be added to a chosen path ending at $u$. For two vertices on the same level, peel off their common trunk. In the remaining three-vertex graph, write $H=R_b^{-1}-1$ for the trunk message. The matching response satisfies
+\[
+ H=\frac{a_{bu}+a_{bv}}{1+a_{uv}},
+\]
+where $a_{uv}=0$ means that the edge is absent. In the independent-set model the analogous ratio contains an additional $b_ub_v$ term precisely when the same-level edge is absent. These equations recover the adjacency and activities.
+
+The implementation was tested on all $4{,}787$ rooted connected graph types of order at most seven, in both models and under unit-weight controls. The tests are finite checks of the written graph-theoretic proof, not a replacement for it. Uniform unit activities can collide on rooted paths at an end. An independent continuous perturbation separates those values almost surely.
+
+\section{Why one response can fail}
+Two nested observations are genuinely needed in general. Consider eight labelled leaf signals. In the matching model choose weights $2^0,\ldots,2^7$. In the independent-set model choose leaf vacancy parameters $2^{-2^i}$. Partition the eight signals either as $(3,1,1,1,1,1)$ or as $(2,2,2,2)$ and replace each block by its conditional path to the root. The two resulting rooted trees have order thirteen and different root degrees. Their single response laws agree, while all $256$ feasible states have distinct response values.
+
+The obstruction is structural. A single law records the atoms but does not reveal which atoms should be grouped as descendants of the same branch. The two nested law supplies intersections of hidden masks, and the square identity detects exactly this grouping information.
+
+The star calculation gives a broader count. A generic $d$-leaf weighted star has $\operatorname{Bell}(d)$ weighted tree realizations in the matching model. In the independent-set model the count is given by set partitions with two colours on blocks of size at least three. The exponential generating functions are
+\[
+ \exp(e^z-1),
+ \qquad
+ \exp\left(2(e^z-1)-z-\frac{z^2}{2}\right).
+\]
+The proof uses the fact that each one-coordinate atom must occur alone in exactly one root factor. After a fractional-linear normalization, a branch with two active children would force a reciprocal identity among Boolean subset sums or products. Clearing denominators and reducing modulo one of the linear factors gives a contradiction in the matching case. The independent-set case has a complementary-product rectangle, which permits exactly the stated two-colour alternatives and no further branching.
+
+\section{Controlled-root sensing of arbitrary graphs}
+The nested theorem is structural. A separate protocol turns it into a hidden-mask graph-recovery result. Attach a unit probe root to every unknown vertex in the independent-set model and return the root vacancy ratio
+\[
+ R=\frac{Z}{1+Z}.
+\]
+Give each unknown vertex a permanent mark from the grid $1+j/(4M)$, with the assignment hidden and sampled once. The marks are part of the public design, not additional observations.
+
+For masks of size at most $K$, the marked partition functions are distinct by their linear and squarefree quadratic coefficients. The number of candidates is at most $n^{K+1}2^{K^2/2}$. A Schwartz--Zippel argument gives a collision probability at most $K/M$ for each candidate pair. Distinct grid evaluations are separated by $(4M)^{-K}$, and the vacancy map has a controlled derivative on the relevant range. Thus, under an adversarial error of order
+\[
+ \eta=\bigl[64(1+3^K)^2(4M)^K\bigr]^{-1},
+\]
+the decoder recovers every small mask and its induced labelled graph.
+
+Take the vertex retention probability to be $1/n$. At the critical sample count
+\[
+ B=\left\lfloor n^2(2\log n+c)\right\rfloor,
+\]
+the number $H$ of unseen pairs converges to $\operatorname{Poi}(e^{-c}/2)$. Conditional on the recovered pairs, the remaining edge bits are fair. Robust asymmetry then gives
+\[
+ \Prob(\text{exact recovery up to isomorphism})
+ \longrightarrow \exp(-e^{-c}/4).
+\]
+For every fixed excess $\varepsilon>0$, choosing $K$ so that the omitted large-mask tail is below the margin gives polynomial-time recovery with $(2+\varepsilon)n^2\log n$ samples and $O_\varepsilon(\log n)$ input bits per scalar reading. The critical-window decoder has quasi-polynomial dependence on $K$.
+
+This protocol is deliberately separated from the abstract response theorem. It uses a permanent mark design and a specific hard-core observable. It does not claim that one unmarked scalar value solves the general graph problem.
+
+\section{Formal and numerical verification}
+The Lean package formalizes the finite recurrences, integer-coded weighted inverse, nested square criterion, incidence columns, and finite response calculations. It does not contain a complete library implementation of finite simple graphs. The graph reconstruction proof and the generic algebraic-minimality argument remain written mathematics.
+
+The numerical record includes all $4{,}787$ rooted connected graph types through order seven, exact star constructions through the checked orders, and finite controlled-root decoders with adversarial integer offsets. The scripts use direct subset checks and rational arithmetic. The tests support the stated finite claims and are not presented as empirical evidence for the asymptotic theorem.
+
+\section{Related work and priority boundary}
+\label{sec:related}
+The response recurrences are classical partition-function identities. Rooted-tree inverse questions, polynomial decks, limb exchanges, and spin-response collisions have substantial prior literature. Law's thesis contains rooted-tree response examples and questions about common deletion data. Cao and Xiao study a four-slot exchange that transports marked observations through tree attachments. That mechanism is close to the companion deletion-deck construction.
+
+The present paper makes three narrower claims. First, it gives a single recursive inverse proof for both matching and independent-set laws, including the distinction between support-only minimality and recovery of probability masses. Second, it proves the square-mass criterion for two nested observations on an arbitrary finite antimatroid and derives the connected-graph reconstruction algorithm. Third, it gives an explicit one-observation obstruction with injective state labels and an exact star enumeration.
+
+The priority search did not find the square-mass equivalence in this general antimatroid form. This is a targeted search and is not a proof of worldwide priority. The four-slot exchange is treated as a precedent, not as an original mechanism here. The controlled-root scalar protocol uses established finite-field and anti-concentration ingredients; its contribution is their combination with the marked hard-core response and the exact recovery window.
+
+\section{Discussion}
+The paper suggests a practical rule for response experiments. If one scalar law is used, design the response so that branch factors are algebraically visible and then quantify the remaining grouping ambiguity. If two nested masks are available, test the square-mass identity before attempting a full inverse. A failure of the identity is itself a certificate that the response has merged incompatible feasible states.
+
+The theory also explains why adding an observation can be more valuable than increasing numerical precision. A single high-precision law may separate every state numerically while still hiding the branch partition. The second nested observation reveals intersection closure, which is the missing combinatorial operation.
+
+Several limits remain open. The square criterion should be extended to noisy empirical laws with explicit confidence intervals. Dependent mask distributions require a replacement for the factorization $b_u=a_u^2$. It is also natural to ask whether a small number of nested observations reconstructs broader greedoids or other closure systems. These questions are separate from the hidden induced-observation capacity theorem in the companion paper.
+
+\section*{Data and code}
+All scripts, finite certificates, and Lean sources are retained in the local research package. The manuscript is authored by Ben Teng. No external upload or submission is performed by this preparation.
+
+\begin{thebibliography}{9}
+\bibitem{Law}
+H.-F. Law, \emph{Reconstruction problems for graph polynomials}, D.Phil. thesis, University of Oxford, 2011. Public thesis record: \href{https://doi.org/10.5287/ora-xq7ybbmz9}{doi:10.5287/ora-xq7ybbmz9}.
+
+\bibitem{CaoXiao}
+X. Cao and W. Xiao, \emph{The First Lee--Yang Zero Is Spectrally Ambiguous on Almost Every Tree}, public preprint, 2026. \href{https://doi.org/10.5281/zenodo.25609515}{Zenodo record}.
+
+\bibitem{Burghart}
+M. Burghart, \emph{The matching polynomial of a tree and its rooted variants}, public preprint, 2023. \href{https://arxiv.org/abs/2302.08394}{arXiv:2302.08394}.
+
+\bibitem{McKay}
+B. D. McKay, On the spectral characterisation of trees, \emph{Ars Combinatoria} 3 (1977), 219--232.
+
+\bibitem{MatsenEvans}
+F. A. Matsen and S. N. Evans, A family of tree-based models for phylogenetic inference, \emph{Annals of Applied Statistics} 6 (2012), 1--24.
 \end{thebibliography}
 \end{document}

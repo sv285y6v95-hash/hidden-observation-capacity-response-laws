@@ -1,4 +1,36 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíë¾¢Ö¥¢ëiºÙbë5\section{Reproducing the finite calculations}\label{sec:verification}
+\section{Reproducing the finite calculations}\label{sec:verification}
 
 The general proofs use finite graph identities at two places. The
-first is absoç¾-¢G§²ÚîÆ­y×&ÒÂæBF†R&ö&&–Æ—G’&wVÖVçG0¦6öææV7F–ærF†W6R7FW2&R§W7F–f–VB–âF†RFW‡BâF†Rf÷&ÖÀ¦6W'F–f–6FW26÷fW"F†R–æF–6FVB'G2öbF†R&öög2à
+first is absorption by an intact piece. The second is nonvanishing at
+the first uncancelled layer. The accompanying source separates these
+obligations.
+
+\paragraph{Local data.}
+In \texttt{research/observations}, \texttt{certificate.py} constructs
+the eight graphs, checks the half-turns, recomputes all 48 binary
+initial matrices by integer factor elimination, and performs the
+determinant calculations. The two binary tables in this article are
+generated from the resulting file \texttt{initials.json}.
+The program \texttt{check\_graphs.py} independently evaluates selected
+whole decks, including depth two for two consecutive \(\mat J\)'s
+on 155 vertices. These finite examples are cross-checks. The arbitrary
+length argument is the product proof in Section~\ref{sec:products}.
+The program \texttt{chain.py} checks the direct chains, including the
+integer discrepancy after \eqref{eq:smallK}, and tests the walk
+calculation inside larger graphs.
+
+\paragraph{Lean scope.}
+The Lean project uses the standard library. The files \texttt{Bridges},
+\texttt{Direct} and \texttt{Walk} compute from explicit edges. They
+check the bridge and small-letter equalities, the matching calculation
+\eqref{eq:smallK} and its recurrence, and the local walk table.
+The files \texttt{Transfer}, \texttt{Transport} and \texttt{Schedule}
+treat the mixed bilinear identity, the common involution given its
+interface hypotheses, and the integer scheduling statements.
+The files \texttt{Matching}, \texttt{Initial} and \texttt{Closure}
+verify the nonvanishing rules with the initial data supplied.
+\texttt{Parity} and \texttt{Trials} handle finite query trees and
+counting bounds. Graph gluing, the extraction of the large local
+matrices by the external program, and the probability arguments
+connecting these steps are justified in the text. The formal
+certificates cover the indicated parts of the proofs.

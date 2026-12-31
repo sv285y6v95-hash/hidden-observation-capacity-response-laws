@@ -1,3 +1,144 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛ~xN‹Z–‹­¦ëeŠw¬ÕqÍ•Ñ¥½¹í=¹”¡…¥¸™½Èµ…¹äÍ¥µÕ±Ñ…¹•½ÕÌ½‰Í•ÉÙ…Ñ¥½¹Íõq±…‰•±íÍ•ŒéÉ½Ñ½Éô()]”¹•áĞİ…¹ĞÑ¼¡¥‘”„É•Ù•ÉÍ…°•Ù•¸İ¡•¸Ñ¡”½‰Í•ÉÙ•È…¸…Í¬™½È)µ½É”¥¹™½Ëm¹âÚ$z{-®éÜj×(k=4\) and the host is a single vertex, the
+\section{One chain for many simultaneous observations}\label{sec:rotor}
+
+We next want to hide a reversal even when the observer can ask for
+more information than the seven polynomials. Here the useful symmetry
+is a rotation of four ports. It hides a reflection from any binary
+boundary word. The graph itself can still remember the direction of
+the rotation.
+
+Write \(A,D_{\rm deg},J\) for the adjacency, degree and all-ones
+matrices, with degrees always recomputed on the card in question.
+Let \(\mathcal A\) consist of the seven polynomials of
+Theorem~\ref{thm:seven}, the Tutte polynomial, the inverse Ihara
+zeta polynomial, and
+\begin{equation}\label{eq:family}
+ \sum_{F\subseteq E}\prod_{v\in V} y_{\deg_F(v)},\qquad
+ \det(\lambda I+bD_{\rm deg}+cA+dJ).
+\end{equation}
+The first expression records the degree distribution of an edge
+subset. The second gives, among other data, the spectra of a graph
+and its complement on the same card.
+
+\begin{theorem}\label{thm:direct}
+For \(k\ge3\) there is a rooted pair \(R_k^+,R_k^-\) of
+2-connected subcubic graphs of order \(12k-1\), root degree two
+and bounded pathwidth. After attachment of any common rooted graph,
+one bijection preserves \(\mathcal A\) on each card at every depth
+\(j<k\). At depth \(k\) the two multisets of numbers of matchings
+already differ.
+\end{theorem}
+
+\subsection{A cap and a rotor}
+The end \(C_{10}\) has ports \((1,4)\) and edges
+\[
+                 04,05,09,15,16,26,27,37,38,39,48,69.
+\]
+Its automorphism \((0\,3\,6)(1\,4\,7)(2\,5\,8)\) takes one port
+to the other. The rotor \(R\) has three vertices \(c_i,p_i,b_i\)
+for each \(i\in\mathbb Z_4\). Add paths \(c_i,p_i,b_i,c_{i+1}\)
+and the two edges between opposite central vertices. The left and
+right pairs are \((p_0,p_2),(p_1,p_3)\). This is the reason for
+putting one extra vertex on just one side of each port. Rotation
+persists while the two directions of travel through a port differ.
+The edge lists in the certificates use
+\[
+   c=(7,10,11,3),\quad p=(0,1,4,8),\quad b=(5,6,9,2).
+\]
+
+Use \(C_{10},R^{k-2},C_{10}\), with the same first join and root as
+in Section~\ref{sec:pieces} and direct joins thereafter.
+The order is \(20+12(k-2)+3\).
+The end contains the cycle \(0,4,8,3,7,2,6,1,5,0\), and vertex 9
+has three neighbours on it. The rotor has a spanning cycle. The
+structural claims follow as in Section~\ref{sec:pieces}.
+
+\subsection{Reflection at an untouched piece}
+We can stop the reversal at either end or at any intact rotor.
+If the first untouched piece is the left end, use the identity on
+deletions. Otherwise turn all preceding rotors and exchange the
+initial subdivision vertices as before. The argument is pointwise in
+the exterior, which may itself contain any pattern of missing vertices.
+
+For the edge-subset enumerator, expose at each port a bit indicating
+selection of its exterior edge. On \(C_{10}\) the two single selections
+are equivalent by rotation, with the unused third position fixed
+to the unselected state in the boundary word. On \(R\) every binary
+word on four cyclic positions is a rotation of its reflection. For
+two ones they are either adjacent or opposite, and the other weights
+are immediate. Thus the table is invariant under swapping just
+\(p_0,p_2\) or just \(p_1,p_3\). An absent edge fixes a bit to zero.
+Matchings and covers follow by restricting degrees and using half
+the sum of the degrees to count edges. For spins condition on the
+internal spins as above. At the end, equality of one-site marginal
+sums gives equality of the two off-diagonal entries. On \(R\) the
+same binary-word argument applies.
+
+For the Tutte polynomial keep the number of selected internal edges,
+the number of components, and the partition of the terminals by
+connectivity. These data suffice when joining any exterior edge set,
+as each new connection either merges two components or leaves their
+number unchanged. The two partitions of two points are invariant.
+Every partition of four cyclic points is a rotation of its reflection.
+For two pairs the possibilities are adjacent pairs or crossing pairs,
+and for one pair it is adjacent or opposite. The remaining block
+sizes give the assertion directly. This is the rotor argument in the
+form needed here \cite{Tutte}.
+
+For the determinant take
+\(L=\lambda I+bD_{\rm int}+cA_{\rm int}\) on the intact piece, with
+internal degrees, and form \(U\) from the port columns of the identity
+and the all-ones column. Relative to the block diagonal matrix of
+internal and exterior terms, every correction on the piece factors
+through \(U\). These include the changed port degrees, cross edges
+and the rank-one term involving \(J\). By the determinant lemma the
+only internal data needed are \(\det L\) and \(U^\top L^{-1}U\).
+One may work over rational functions of the indeterminates and then
+use polynomial identity. On the rotor the port block is symmetric
+circulant and the column coupling it to \(\one\) is constant. Both
+are reflection invariant. The same holds at the end by the
+threefold rotation.
+
+Finally, if \(B\) is indexed by directed edges, with
+\(B_{ij,jl}=1\) for \(l\ne i\) and all other entries zero, then
+\[
+ \det(I-uB)=(1-u^2)^{|E|-|V|}
+          \det(I-uA+u^2(D_{\rm deg}-I)).
+\]
+For this form of the Bass formula \cite{Bass}, let \(H,T\) indicate
+heads and tails, with columns indexed by directed edges, and let \(P\)
+reverse an edge. Then \(B=H^\top T-P\). Factor \(I+uP\), use its
+inverse \((I-uP)/(1-u^2)\), and apply \(\det(I-XY)=\det(I-YX)\).
+This gives the identity even with leaves or isolates. Both the edge
+count and the determinant on the right are preserved.
+
+\subsection{A matching certificate with no growing matrices}
+At depth \(k\) all surviving choices delete one vertex in each end
+and each rotor. Use \(t=1\). An end state with a selected outside edge
+at a deleted port is zero. Otherwise count matchings of the end minus
+the deleted vertex and the ports already matched outside. Use the
+same rule at the four ports of the rotor. Each count follows from
+\[
+ M(G,1)=M(G-v,1)+\sum_{w\sim v} M(G-\{v,w\},1),\qquad M(\varnothing,1)=1.
+\]
+From the ten end responses and twelve rotor responses, \eqref{eq:K}
+gives
+\begin{equation}\label{eq:smallK}
+ H=\begin{pmatrix}0\\0\\28\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&348&166\\-174&0&36\\-166&-72&0\end{pmatrix}.
+\end{equation}
+These two arrays can be checked directly from the recurrence, as
+in the accompanying file \texttt{Direct.lean}.
+
+Put \(p=M(T,1)>0\) for the host. The last row of \(S^\top FS\) in
+the matching formula of Section~\ref{sec:products} is \((p,0,0)\),
+and \(d^\top Fd=-2p\). Therefore \(\Delta=-2p^2 w_{k-2}\), where
+\(w_j=28(K^jH)_1\) uses the first entry. Direct multiplication gives
+\[
+  w_0=0,\quad w_1=130144,\quad w_2=9821952,\qquad
+  K^3=-90700K .
+\]
+Both positive index parities are nonzero forever. This proves
+Theorem~\ref{thm:direct} and explains why we started at \(k=3\).
+For example, when \(k=4\) and the host is a single vertex, the
 difference of squared counts is \(-19643904\) over the two decks
 of \(\binom{47}{4}=178365\) cards each.

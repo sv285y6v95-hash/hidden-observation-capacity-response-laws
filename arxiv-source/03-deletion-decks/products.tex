@@ -1,3 +1,286 @@
-Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌ„ü:NãZñã≠¶Îeäw¨’qÕïç—•ΩπÌA…ΩΩòÅΩòÅÕ—…•ç–ÅÕï¡Ö…Ö—•Ωπıq±Öâï±ÌÕïåÈ¡…Ωë’ç—ÕÙ()]îÅ¡…ΩŸîÅ—°îÅ…ïÕ–ÅΩòÅQ°ïΩ…ïµ˘q…ïôÌ—°¥ÈÕïŸïπÙ∏Å±∞Å—ïÕ—ÃÅΩòÅï≈’Ö±•—‰)âï±Ω‹Å—°îÅ—Ö…ùï–Åëï¡—†Å◊é<Í⁄$z{-ÆÈ‹j◊ùmpty chain. All seven contractions
+\section{Proof of strict separation}\label{sec:products}
+
+We prove the rest of Theorem~\ref{thm:seven}. All tests of equality
+below the target depth used formal polynomials. To prove inequality
+we may choose a different convenient specialisation for each row.
+
+\subsection{The cards that survive cancellation}
+If an isolated host vertex off the root remains, both cover values
+are zero. If all \(i(T)\) such vertices are deleted, at most
+\(j-i(T)\) deletions hit rounds. Choose the first untouched round
+as in Lemma~\ref{lem:transport}. When the isolates have all been
+deleted this round is early enough for each still pending row,
+including \(E\) if required. If some isolate survives, the cover row
+imposes no constraint. This proves the simultaneous lower equalities
+and reduces strictness for \(E\) to a host without off-root isolates.
+
+Fix one row. Call a letter marked if the row occurs in its absorption
+list. At the prescribed depth the only unpaired sets have exactly one
+deletion in every marked letter, with no other deletion. Include depth
+zero by the empty choice. We can further discard all sets in which a
+corner of a marked square is deleted.
+
+Indeed, use the first such square. If a right corner is missing, move
+the reversal to its left side and apply the independent interchange
+of that side. If a left corner is missing, first turn the square too,
+carrying the deletion to the other left corner, and then use the
+independent interchange of the right side. In either case the
+interchanged side is intact. The proof of Section~\ref{sec:squares}
+still applies, since all bridges and the central part are intact and
+a missing attachment simply contributes no edge. This rule is
+involutive, including the turns of the preceding pieces. In particular,
+two missing ports at adjacent letters need no special convention in
+a spin calculation on these discarded cards.
+
+Hence an unmarked letter has the singleton family consisting of its
+intact response. A marked small letter uses every one-vertex deletion.
+A marked square uses every one-vertex deletion except the four corners.
+Each family is closed under the simultaneous half-turn. We now apply
+Proposition~\ref{prop:composition} with fixed ends \(H_L=H_R=\Psi(X)\).
+
+\subsection{The six binary responses}\label{sec:binary}
+For \(M,E\) the states on both sides are bits indicating selected
+exterior edges. Count each internal edge and each right joining edge
+with weight \(t\) when selected. The left joining edges have already
+been weighted. At a missing vertex all incident bits must be zero
+and there is no local matching or cover constraint. At either end
+\(X\) counts only internal edges given the two exterior bits.
+
+For spins the row of the transfer fixes the two spins just outside
+the left side. The column fixes the actual right port spins. Sum over
+the other internal spins with their vertex weights, including the left
+joining interactions and all internal interactions. At an end \(X\)
+conditions on the two outside spins, including both joining interactions.
+A missing port occurs only for a marked \(\mat I\) in the independence
+row. Give such a port the sole dummy state 0 with weight one and omit
+its incident interactions. This is valid because \(W_{0j}=1\) in that
+row. In particular the convention does not impose a fictitious spin
+in the cut or full model.
+
+For each row use a parameter \(z\) tending to zero:
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Row & Specialisation & Diagonal change \(B\)\\\midrule
+\(M\) & \(t=z\) & \(\diag(1,2z,z)\)\\
+\(E\) & \(t=1/z\) & \(\diag(z,z,1)\)\\
+\(I,\Ze,Z\) & \(x=z,\quad
+ (W_{00},W_{01},W_{11})=(1,1,0),(1,1,2),(1,2,3)\) & \(I_3\)\\
+\(\Zc\) & \(x=2,\quad(W_{00},W_{01},W_{11})=(1,z,1)\) & \(I_3\)\\
+\bottomrule\end{tabular}
+\end{center}
+In the cover row scale every transfer of a letter with \(s\) original
+internal edges by \(z^{s+2}\), even when vertices are missing. This
+clears the denominators with a common power. In each row use
+\(B\Kh B^{-1}\), so the incoming right column becomes \(BPX\) and
+the left row \((PX)^\top S^\top FS B^{-1}\). Both odd scalars
+\(d^\top X\) can be removed when testing for zero. At \(z=3\) they
+are respectively \(3,-9,7/27,-117,-288,636\) in the order
+\(M,I,E,\Ze,\Zc,Z\), by direct enumeration in \(C\).
+
+\begin{table}[tb]
+\centering
+\caption{Leading matrices after the indicated change of basis.
+The notation \(j:B_0\) records the power \(z^j\) and the data for its
+coefficient. In each spin column the full coefficient is
+\(v(1,0,0)\), with the displayed vector \(v\) taken as a column.}
+\label{tab:spin}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Letter & \(I\) & \(\Ze\) & \(Z\)\\\midrule
+\spindata
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[tb]
+\centering
+\caption{Leading data for the other binary rows. For \(M\) we give
+the top left block. The third column is zero. For \(E\) the coefficient
+is \(v(0,2,1)\). For \(\Zc\) it is \(\diag(\alpha,0,\gamma)\),
+with nonzero \(\alpha\) and the displayed ratio \(\gamma/\alpha\).}
+\label{tab:edge}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Letter & \(M\) & \(E\) & \(\Zc\)\\\midrule
+\edgedata
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Here are the finite arithmetic details for Tables~\ref{tab:spin}
+and~\ref{tab:edge}. They give a way to reproduce the tables without
+expanding any whole chain. Use one binary variable per vertex for spins
+or per edge for matchings and covers. Multiply the factors specified
+above. To eliminate an internal variable \(b\), replace all factors
+involving \(b\) by the single table
+\[
+       g(\mathbf u)=\sum_{b=0}^1\prod_{f:\,b\text{ occurs in }f}
+                               f(b,\mathbf u|_{f}).
+\]
+Here \(\mathbf u\) lists the other variables of those factors.
+Eliminate variables in increasing order of the size of this union,
+recomputing the sizes each time. Multiply the remaining factors for
+each of the sixteen boundary choices. Apply \eqref{eq:K} to the family
+specified above and retain the lowest power over all entries after
+conjugation.
+
+For a short integer implementation substitute \(z=2^{768}\) and
+extract balanced digits. At most 72 vertices and 110 weighted edges occur
+in an entry. In the cut row there are at most \(2^{72}\) assignments,
+with vertex weights of product at most \(2^{72}\) and monomial edge
+factors. In the other spin rows the vertex weights are monomials and
+the edge weights are at most three. Thus the coefficient norm is at
+most \(2^{72}3^{110}<2^{247}\) in every spin row. For an edge row it is \(2^{110}\).
+In \eqref{eq:K} there are at most 72 matrices, and \(P\) introduces at
+most a factor two in the denominator. After multiplying by eight and
+using the constant part of the diagonal change, the entries have
+integer coefficients of norm less than \(2^{600}\), even bounding each
+matrix product by the sum of \(2^{12}\) scalar products of two entries.
+The powers from the diagonal change are applied as exponent shifts.
+Thus the first nonzero digit determines the true initial coefficient,
+including its sign. This explains why one large integer suffices for
+a polynomial check.
+
+\subsection{Why the leading terms cannot cancel}
+Write the host with root \(r\) as \(T\). Its contribution to the
+initial join will be kept symbolic.
+
+\paragraph{Spins.}
+Let \(p_i\) be the host sum with root spin \(i\), including its vertex
+weight. If \(U_i=\diag(W_{i0},xW_{i1})\), the two subdivision
+vertices give
+\[
+ F=\sum_i p_i U_i^{\otimes2},\qquad
+ d^\top Fd=2x\sum_i p_i W_{i0}W_{i1}\ne0 .
+\]
+For \(I,\Ze,Z\) the leading right column has first entry one and
+the left row tends to \((1,0,0)\). Each displayed vector in
+Table~\ref{tab:spin} has nonzero first coordinate. Their successive
+rank-one products therefore give a nonzero contraction.
+
+For the cut row \(PX\to(1,0,16)^\top\) since \(C\) is connected.
+The limiting \(S^\top FS\) is \(\diag(p_0(0),0,4p_1(0))\), with
+\(p_1(0)\ge p_0(0)>0\) by monochromaticity on components.
+The last term strictly dominates the first in absolute value, including
+the empty product, since every displayed ratio has modulus greater
+than one.
+
+\paragraph{Edge covers.}
+Let \(p\) count covers of the host and \(q\) count edge sets covering
+all nonroot vertices but leaving the root uncovered, by size. A
+subdivision vertex must be covered by at least one incident edge.
+Allowing the root edge or forbidding it gives respectively
+\[
+ U=\begin{pmatrix}t&t(1+t)\\t(1+t)&t^2(1+t)\end{pmatrix},
+ \qquad L=\begin{pmatrix}0&t\\t&t^2\end{pmatrix}.
+\]
+Hence \(F=(p+q)U^{\otimes2}-qL^{\otimes2}\) and
+\(d^\top Fd=-2t^2((1+t)p+tq)\ne0\). The polynomial \(p+q\)
+is monic of degree \(|E(T)|\) because all off-root isolates have
+been removed. The highest coefficient of \(X\) is all ones, from
+selecting every internal edge of \(C\). Dividing out the common
+leading powers, \(BPX\) tends to \((0,0,1)^\top\) and the left row
+to \((0,2,1)\). For the latter statement the \(11,11\) entry of
+\(U^{\otimes2}\) has degree six and the two mixed entries next to
+it have degree five, gaining one power through \(B^{-1}\).
+Every displayed column \(v\) has \((0,2,1)v\ne0\).
+
+\paragraph{Matchings.}
+Put \(p=M_T(t)\), \(q=M_{T-r}(t)\) and
+\(L=\left(\begin{smallmatrix}1&t\\ t&0\end{smallmatrix}\right)\).
+With \(E_{00}=\diag(1,0)\), at most one root edge can be chosen, so
+\[
+ F=pL^{\otimes2}+tq(E_{00}\otimes L+L\otimes E_{00}),
+ \qquad d^\top Fd=-2t^2p .
+\]
+The leading right column and left row after conjugation are
+\((1,0,0)^\top,(1,1,0)\). Every third column vanishes to leading
+order, so only the displayed two-dimensional blocks matter. Their
+four types, with scalar multiples removed, are
+\[
+ A_R=\begin{pmatrix}1&1\\0&0\end{pmatrix},\quad
+ A_U=\begin{pmatrix}1&-1\\-4&-4\end{pmatrix},\quad
+ A_J=\begin{pmatrix}5&3\\-4&-4\end{pmatrix},\quad
+ A_P=\begin{pmatrix}0&1\\2&2\end{pmatrix}.
+\]
+Multiplication starts at the right end of the word. In the part
+following the first \(\mat P\) from the left only \(A_P,A_R\)
+occur. Both preserve nonnegativity and a positive coordinate sum.
+The map \(A_R\) restarts the column at a multiple of \((1,0)^\top\).
+
+Up to a nonzero integer factor, the columns \(A_P^j(1,0)^\top\)
+are congruent modulo four, up to sign, to
+\((1,0),(0,1),(1,2),(1,3)\) in successive residue classes of \(j\).
+Indeed \(A_P^4/4\equiv-I_2\pmod4\) and the first four columns give
+the list directly after removing factors of two. In all cases
+\(x-y\not\equiv0\pmod4\). Both \(A_U\) and \(A_J\) take such a column
+to one with first coordinate congruent to \(x-y\) and second
+coordinate divisible by four. Thus the new sum is nonzero and the
+same test can be repeated. A restart also remains valid. This proves
+nonvanishing at the final row \((1,1)\) for every scheduled word.
+
+\subsection{The adjacency determinant}\label{sec:spectral}
+For an ordered port pair \(r,s\) of \(A\), record the determinant
+of \(L=I-uA\), the principal minors omitting \(s\), \(r\), or both,
+and the cofactor at \(rs\), in that order. The last operation is
+half the derivative under a symmetric perturbation at \(rs,sr\).
+Use both sets of operations on a four-port piece, obtaining a
+\(5\times5\) table \(V\). For an actual deletion use the remaining
+graph and set an operation requiring an absent port to zero.
+
+Joining two pairs by two edges pairs their tables through
+\[
+       L_0=\diag(1,-u^2,-u^2,u^4,-2u^2),\qquad T=VL_0 .
+\]
+Indeed eliminating one side subtracts \(u^2\) times its inverse port
+matrix from the opposite port block. In the determinant expansion
+the linear diagonal terms use the one-port minors and the two equal
+off-diagonal terms use the cofactors. The quadratic term uses
+complementary two-port minors by Jacobi's identity. Differentiating
+at disjoint ports or taking their principal minors preserves the
+same formula. An absent endpoint just removes the corresponding
+joining edge. This also proves the single absorption test used
+for \(\mat D\), since the fifth state is fixed by interchange.
+
+Put \(v=(1,1,1,0)^\top\), \(e_0=(1,0,0,0)^\top\).
+For the cap \(C\), direct deletion gives \(\Psi(X)=-u^2v+O(u^3)\).
+Eliminating the host contributes \(p=D_T(u)\) and leaves on the
+two subdivision vertices the matrix
+\[
+ I_2-u^2\frac{D_{T-r}(u)}{p}\one\one^\top .
+\]
+Consequently \(S^\top FS=e_0e_0^\top+O(u^2)\) and
+\(d^\top Fd=-2u^4p\). In the last difference, removing the same
+subdivision vertex twice gives zero, while removing opposite ones
+gives \(u^4p\) for each order.
+
+For each letter the first term of \(\Kh\) is
+\(c_0 u^j v e_0^\top\), with the following data.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+ & \(\mat M\)&\(\mat I\)&\(\mat D\)&\(\mat E\)&\(\mat U\)&\(\mat Z\)&\(\mat P\)&\(\mat J\)\\\midrule
+\(j\)&9&7&12&8&18&18&20&18\\
+\(c_0\)&4&\(-2\)&\(-6\)&\(-1\)&4&\(-4\)&16&4\\
+\bottomrule\end{tabular}
+\end{center}
+For clarity, the seven unmarked columns require just two determinants
+each. For ports \((a,b,c,d')\) compute
+\[
+ -u^2\bigl(D_{G-\{b,d'\}}-D_{G-\{b,c\}}\bigr).
+\]
+This is \(d^\top Td/2\), and \(PTS=ve_0^\top+O(u)\).
+For the marked column form \(V_iL_0\) for \(i=0,\ldots,13\)
+by deleting vertex \(i\) of \(\mat D\). In \eqref{eq:K}, reducing
+modulo \(u^{13}\), the only nonzero entries are the first three
+of the first column, all \(-6u^{12}\). These prescriptions use
+ordinary integer determinants and the cofactor operations above.
+The separate program \texttt{certificate.py} performs these calculations.
+
+Since \(e_0^\top v=1\), the difference of spectral second moments
+starts with
+\[
+             -2\left(\prod c_0\right)u^{8+\sum j}.
+\]
+This expression also holds for the empty chain. All seven contractions
 are now nonzero for every permitted host. Together with common transport
 this proves Theorem~\ref{thm:seven}. \qed

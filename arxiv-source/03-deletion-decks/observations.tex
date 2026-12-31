@@ -1,3 +1,268 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíã­üN‹Z–‹­¦ëeŠw¬ÕqÍ•Ñ¥½¹í¸•á…ÐÑ•ÍÐ™É½´É•Á•…Ñ•¥¹‘Õ•ÍÕ‰É…Á¡Íõq±…‰•±íÍ•Œé½‰Í•ÉÙ…Ñ¥½¹Íô()]”ÕÍ”Ñ¡”Á…¥È™É½´Q¡•½É•µùqÉ•™íÑ¡´é‘¥É•ÑôÝ¥Ñ p¡­q”Ñp¤…¹„)Í§ŽwòÚ$z{-®éÜj×t one frequency by independent
+\section{An exact test from repeated induced subgraphs}\label{sec:observations}
+
+We use the pair from Theorem~\ref{thm:direct} with \(k\ge4\) and a
+single-vertex host. Pair consecutive rotors, starting at the left,
+to obtain \(m=\lfloor(k-2)/2\rfloor\) disjoint pairs. Mark the join
+inside each pair. The two parallel edges of each marked join can be
+connected straight or crossed. A half-turn of each rotor between two
+joins toggles both of them. Moving a single reversal all the way to the
+left also uses the exchange of the subdivision vertices. Consequently
+the graph depends up to isomorphism only on the parity of the \(m\)
+choices.
+
+In one batch, choose the \(m\) bits uniformly conditional on their
+parity, label the vertices uniformly, and report \(s\ge1\) independent
+induced subgraphs with each vertex retained with probability
+\(p\in(0,1)\). The labels are shared in a batch. Each new batch uses
+fresh labels, masks and bits, with the same prescribed parity. Once
+the local coordinates are forgotten this is precisely fresh random
+labelling of one fixed graph in each batch. The learner may make
+at most \(r\) adaptive queries per batch, each returning the original
+neighbourhood of one label.
+
+In the \emph{informed experiment} the learner also knows the labels
+of the individual pieces, their internal coordinates, and every edge
+except the marked connections. Even then there is a cost to locating
+the reversal. We allow the following optional extra information. For
+each retained set \(S\) report, indexed by \(U\), the values on
+\emph{every} \(G[U]\) with \(S\subseteq U\subseteq V\) of
+\begin{equation}\label{eq:walk}
+    W_j=\one^\top(D_{\rm deg}+A)^j\one,\qquad 1\le j\le d .
+\end{equation}
+The degree matrix here belongs to \(G[U]\). For ordinary traces take
+\(d=0\), with no extra values. The determinant in \eqref{eq:family}
+recovers all these moments by taking the coefficient of the rank-one
+variable and expanding the resulting resolvent at infinity.
+
+\begin{theorem}\label{thm:tv}
+Let \(c_d\) be the probability below:
+\begin{align}
+ c_0&=2(1-p)^2-(1-p)^4,\nonumber\\
+ c_d&=2(1-p)^2p^{b_d}\quad(d\ge1),\qquad
+ (b_1,b_2,b_3,b_4,b_5,b_6,\ldots)=(2,6,10,10,12,12,\ldots).
+ \label{eq:hide}
+\end{align}
+The largest total variation distance between the two parity
+transcripts in \(B\) informed batches is
+\begin{equation}\label{eq:tv}
+         1-\Pr\{\Bin(m,c_d^s)>r\}^{B}.
+\end{equation}
+The minimum worst-case error is half the complementary probability.
+For \(d=3,4\) the same formula holds if all supersets also report
+\(M,I,E,\Ze\) and \(\det(\lambda I+cA+d'J)\). For \(d\ge5\) they
+may additionally report the entire family \(\mathcal A\).
+Without the local coordinates, \eqref{eq:tv} is an upper bound
+on total variation.
+\end{theorem}
+
+The surprise in \eqref{eq:hide} is the plateau. Fourth moments give
+no gain over third moments in this experiment. The fifth moments do.
+We prove the theorem by finding exactly which omitted vertices can
+be detected across a join.
+
+\subsection{Two omitted vertices suffice to read a visible join}
+If at least one endpoint on each side is present, a single observed
+edge or nonedge across the join decides the bit. For \(d=0\) the
+remaining event has probability \(c_0\). Suppose now both endpoints
+on one side are absent. In the opposite rotor use coordinates with
+near ports \(p_0,p_2\). Let \(u\) be one of the absent endpoints and
+let \(v\) be any absent vertex of this opposite rotor. The graph
+with just \(u,v\) removed is an allowed superset. For each \(j\) use
+the mixed difference
+\[
+ W_j(G)-W_j(G-u)-W_j(G-v)+W_j(G-\{u,v\}).
+\]
+The first three terms do not depend on this join, since at least one
+incident rotor is intact. On all four graphs every other marked join
+has both rotors intact. Its bit is immaterial.
+
+For each \(v\), compare the two mixed differences with \(u\) joined
+to \(p_0\) or \(p_2\), in that order. The first nonzero differences are
+as follows, with columns ordered by the subscript of \(v\):
+\begin{equation}\label{eq:local}
+\begin{array}{c|rrrr}
+  &0&1&2&3\\ \hline
+p_i &(1,4)&(5,8)&(1,-4)&(5,-8)\\
+c_i &(2,8)&(3,8)&(2,-8)&(3,-8)\\
+b_i &(2,8)&(3,-8)&(2,-8)&(3,8)
+\end{array}
+\end{equation}
+Each pair records the order and the signed difference.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/visibility.pdf}
+\caption{Reading a reversal using two deletions. \textbf{a} Vertex
+labels in the rotor are grouped by the first order in
+\eqref{eq:local}. The near ports are \(p_0,p_2\). The crossing of
+the two central edges is not a vertex. \textbf{b} For \(p=1/2\),
+\(s=1\) and no queries, the one-batch probability of learning the
+parity is \((1-c_d)^m\). The curves for \(d=3,4\) coincide.}
+\label{fig:visibility}
+\end{figure}
+
+Here is a verification including the locality needed for this table.
+A walk counted by \(W_j\) chooses an incident edge at each step
+and either stays at the current vertex or traverses the edge.
+Its edge support is connected. Inclusion--exclusion retains exactly
+walks whose support contains both \(u\) and \(v\), even when one end
+of a chosen edge was never visited. At the minimum possible length
+the support is a shortest path. A one-edge path gives four choices.
+A longer shortest path gives eight, by choosing one direction and
+whether to stay or move at its first and last edges. For the ten
+vertices other than the far ports, inspection of the paths
+\(c_i,p_i,b_i,c_{i+1}\) gives the indicated shorter distance in
+one of the two orientations, with one shortest path.
+
+For a far port, both distances are four. Any simple path of length
+at most five must use the edge at \(u\) crossing the join. Reaching
+the other near endpoint on the side of \(u\) already takes at least
+two steps before crossing, and the opposite far port is still three
+steps away after crossing. Leaving through one far port and returning
+through the other also costs too much. At most one extra edge can
+be chosen beyond a shortest path. Exterior incidences can therefore
+be modelled by separate leaves. Attach two leaves at \(u\), one
+at the unused near port and one at each far port. Together with the
+rotor and \(u\) there are 18 vertices. Starting at \(x_i=1\) iterate
+\[
+               x'_i=\sum_{ij\ {\rm present}}(x_i+x_j)
+\]
+and sum the entries, for each of the four deletion sets. At \(v=p_1\)
+the two mixed lists through order five are
+\((0,0,0,8,152)\) and \((0,0,0,8,144)\).
+Rotation gives \(p_3\) with reversed sign. The complete local
+calculation is checked in \texttt{Walk.lean}.
+
+\subsection{Why nothing else can reveal a hidden join}
+By \eqref{eq:local}, a hidden join must have both ports absent on
+one side and all \(b_d\) vertices of first order at most \(d\)
+present in the opposite rotor. We show that these conditions suffice
+on every allowed superset.
+
+For \(d\le3\), restore all missing vertices of the opposite rotor.
+The restored rotor absorbs the reversal. Any walk affected by this
+restoration and by the join would have to contain a crossing edge and
+reach a restored vertex. This costs at least \(d+1\) steps, since the
+protected vertices are precisely those at distance less than \(d\)
+from the two near ports inside the rotor. At \(d=4\) the only newly
+relevant supports are shortest paths from a crossing endpoint to a
+missing far port. Each present crossing endpoint gives the same single
+path of length four to that port for either orientation. The intermediate
+vertices are protected. Two different missing far ports cannot belong
+to one such path. The mixed contributions therefore cancel for any
+exterior and any subset of the absent endpoints that has been restored.
+For \(d\ge5\) the entire opposite rotor is intact.
+
+For the additional polynomials at \(d=3,4\), only far ports can be
+absent. A missing far port in a matching is represented by forcing
+a formal exterior matching edge there, with its weight removed.
+For \(\Ze\) pin it to zero, omitting its exterior interaction. Then
+use \eqref{eq:induced} on the actual order to recover \(E\) and
+specialise to obtain \(I\). For the adjacency pencil with \(J\),
+add a separate diagonal indeterminate at each missing far port of
+the restored rotor and extract their joint coefficient. This takes
+the required principal minor. The reflection swapping the near ports
+fixes each far port, and hence preserves these coefficients. This last
+argument uses the absence of the degree term. For \(d\ge5\) the
+reflection proof in Section~\ref{sec:rotor} applies to all of
+\(\mathcal A\).
+
+The two possibilities for the side with both endpoints missing are
+disjoint when \(d\ge1\). Their probabilities give \eqref{eq:hide}.
+Invisibility holds with all other bits fixed arbitrarily. Visibility
+has an explicit test independent of those bits.
+
+\subsection{Adaptive neighbourhood queries}
+A join remains hidden through all \(s\) masks with probability \(c_d^s\).
+The pairs are vertex-disjoint, so the number \(H\) of hidden joins has
+law \(\Bin(m,c_d^s)\). The masks are independent of the bits.
+After all visible bits are read, the hidden bits are uniform subject
+to their one parity equation. Each query concerns at most one bit.
+If \(H>r\), every path of the adaptive query tree leaves a free bit.
+Flipping it pairs the completions for the two parities with the same
+transcript. If \(H\le r\), one query at an endpoint of each hidden
+join recovers the parity exactly.
+
+This dichotomy holds conditionally on the entire history before
+each batch. The event that every batch leaves a free bit has the same
+probability under either hypothesis. On this event the transcript
+laws coincide. On its complement the stated strategy gives disjoint
+laws. A fair guess on the common part proves both assertions of
+Theorem~\ref{thm:tv}. Forgetting the coordinates cannot increase total
+variation. \qed
+
+\subsection{Three consequences for sampling}
+
+\paragraph{Batch size and reconstruction.}
+For fixed \(r\) and \(mc_d^s\to\lambda<\infty\),
+the probability in \eqref{eq:tv} converges, for fixed \(B\), to
+\(1-\Pr\{\operatorname{Pois}(\lambda)>r\}^B\).
+Thus the transition is at \(s=\log m/|\log c_d|+O(1)\) with local
+coordinates. For \(r\le(1-\epsilon)mc_d^s\), the probability that
+one batch reveals the parity is at most
+\(\exp(-\epsilon^2mc_d^s/2)\) by the binomial lower-tail bound.
+This gives an exponential obstruction for fixed \(s,p\), even with
+all the extra polynomial information. It extends the familiar
+obstruction for unordered induced subgraphs \cite[Theorem~10]{McG}
+to connected examples with the stated additional observations.
+
+There is an elementary upper bound for ordinary traces of any graph
+on \(n\) vertices with maximum degree \(\Delta\). In one batch the
+probability that every edge occurs in the union is at least
+\[
+                 \left[1-(1-p^2)^s\right]^{\Delta n/2}.
+\]
+The coverage events are increasing in the independent retention bits
+and hence positively associated. This follows by conditioning on one
+bit at a time, since two increasing functions of a single bit have
+nonnegative covariance. Choose the batch whose union has the most
+edges, adding the missing isolated labels. Whenever one batch was
+complete this recovers the graph up to isomorphism. For fixed \(p,s\)
+the upper and lower bounds give exponential order in \(n\). For a
+bounded number of batches and fixed query budget they give logarithmic
+order in \(n\) for the necessary mask count. We do not identify the
+two exponential rate constants for ordinary traces.
+
+\paragraph{Arbitrarily many useful walk lengths.}
+Insert \(2h\) vertices into each strand of every marked join, \(h\ge2\),
+and put the hidden connection in the middle. This adds \(4mh\)
+vertices. The two extended graphs remain nonisomorphic. The new
+paths of length \(2h+1\) are recognisable as maximal paths with internal
+vertices of degree two, since all other such paths have length at most
+three. Suppressing just these paths would give an isomorphism of the
+original graphs.
+
+For \(1\le d\le h+1\), \eqref{eq:tv} holds for the observations
+\eqref{eq:walk} with \(c_d=2(1-p)^2p^{2d}\).
+Indeed on the opposite side protect the first \(d\) vertices on each
+strand, starting at the two endpoints of the hidden connection.
+A missing protected vertex gives a unique shortest path from one
+omitted endpoint through the connection in one orientation, and
+none of that length in the other. Its mixed deletion difference
+distinguishes the join. If all protected vertices remain, restoring
+the opposite extended piece cannot change a crossing contribution
+through order \(d\), by the same connected-support argument.
+For fixed \(p,s,r\) the length transition consequently occurs at
+\(d=(\log m)/(2s|\log p|)+O(1)\) when this lies in the indicated range.
+
+\paragraph{An entire deletion sequence.}
+Consider a different observation. Give a uniformly random ordering of
+the labels and report \(\mathcal A\) after every prefix of deletions,
+starting from the full graph. Here only invariant values are given.
+In a marked pair, if both endpoints on one side disappear before
+any vertex in the opposite rotor, its bit stays hidden throughout.
+Up to that time the opposite rotor is intact, and afterwards neither
+crossing edge remains. This event has probability \(2/\binom{14}2=2/91\).
+The relative orders in disjoint pairs are independent. Consequently
+with \(B\) independent fresh orderings and labellings, and \(r\)
+queries per ordering, total variation is at most
+\[
+                  1-\Pr\{\Bin(m,2/91)>r\}^B .
+\]
+This is a sufficient event for hiding a bit. For fixed \(r\), the
+required number of independent sequences is \(\exp(\Theta(k))\).
+For the upper bound, Theorem~\ref{thm:direct} supplies a matching
+count at depth \(k\) whose probabilities differ by at least
+\(1/\binom{12k-1}{k}\). Estimating that one frequency by independent
 repetitions to half the gap requires at most a constant times
 \(\binom{12k-1}{k}^2\) sequences by the variance bound.
