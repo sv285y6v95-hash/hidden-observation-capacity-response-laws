@@ -18,12 +18,12 @@ This release contains three related English manuscripts and their source files. 
 With Git, Python 3 and Lean's toolchain manager Elan installed, run the following from the repository root.
 
 ```sh
-python3 code/verify_lean.py
+python3 code/verify_lean.py --with-tables
 ```
 
 The command builds both pinned projects, runs all eight auxiliary checks and both axiom audits, and asks Lean's kernel to replay every local module. The [verification guide](docs/VERIFICATION.md) also explains how to regenerate the finite matrices from graph edges and compare them with the Lean input.
 
-The formal proofs cover specific parts of the three articles. The [scope and hypotheses](code/trees/FORMALIZATION_SCOPE.md) distinguish these results from the arguments that still require mathematical review.
+The formal proofs cover specific parts of the three articles. The [scope and hypotheses](code/trees/FORMALIZATION_SCOPE.md), [formalization status](docs/formalization/STATUS.md), and [three-paper coverage audit](docs/formalization/COVERAGE.md) distinguish verified results from arguments that still require mathematical review.
 
 ## arXiv use
 

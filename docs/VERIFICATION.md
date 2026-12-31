@@ -5,7 +5,7 @@
 Run from the repository root with Git, Elan and Python 3. The driver uses only the Python standard library. The first build needs access to the pinned dependencies. Each project has its own `lean-toolchain` and `lake-manifest.json`.
 
 ```sh
-python3 code/verify_lean.py
+python3 code/verify_lean.py --with-tables
 ```
 
 Both projects use Lean 4.37.1. TreeLaw pins Mathlib at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Rotor uses the Lean standard library. On a fresh machine the Mathlib cache can save substantial compilation time.
@@ -16,9 +16,9 @@ Both projects use Lean 4.37.1. TreeLaw pins Mathlib at `58f6e1abecd1dd1ec62c854c
 
 | Project | Source files, including the audit | Named axiom reports |
 | --- | ---: | ---: |
-| [TreeLaw](../code/trees/lean) | 30 | 74 |
-| [Rotor](../code/observations/lean) | 18 | 50 |
-| Total | 48 | 124 |
+| [TreeLaw](../code/trees/lean) | 78 | 145 |
+| [Rotor](../code/observations/lean) | 20 | 61 |
+| Total | 98 | 206 |
 
 The two projects each have a module named `Audit`. Run Lake inside the corresponding directory. The following commands show the reports for a single project.
 
@@ -60,3 +60,6 @@ Run these separately to compare whole deletion decks, check direct chains, or re
 ```
 
 See the [scope of the proofs](../code/trees/FORMALIZATION_SCOPE.md) for mathematical assumptions and the remaining written arguments.
+
+
+The latest formalization boundary and theorem-by-theorem audit are in [docs/formalization/STATUS.md](formalization/STATUS.md), [COVERAGE.md](formalization/COVERAGE.md), [FIRST.md](formalization/FIRST.md), [SECOND.md](formalization/SECOND.md), and [THIRD.md](formalization/THIRD.md).

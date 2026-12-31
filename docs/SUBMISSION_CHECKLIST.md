@@ -9,7 +9,7 @@
 - Vector figures retained for Paper III
 - PDF page count, bookmarks, links and embedded fonts checked
 - First-page visual inspection for all newly built documents
-- Lean and Python verification rerun after packaging
+- Lean and Python verification rerun after packaging, including the 98-file kernel replay and exact table regeneration
 - Search for common AI-trace strings returned no hits in manuscript source or package documentation
 - ZIP integrity test passed
 
@@ -19,4 +19,4 @@
 - Final author statement, funding statement and conflict statement if required by the venue
 - Human rereading of every theorem and citation against the underlying source
 - Decision about whether to submit Paper I with the supplement as one file or as separate supplementary material
-- Any external upload to arXiv, GitHub or a journal
+- Any external upload to arXiv or a journal

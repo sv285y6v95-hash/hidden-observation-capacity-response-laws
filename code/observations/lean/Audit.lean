@@ -76,3 +76,14 @@ run_cmd do
 #print axioms Rotor.Schedule.full_window
 #print axioms Rotor.Schedule.prefix_depth
 #print axioms Rotor.Schedule.certificate
+#print axioms Rotor.ParityTV.hidden_le_total
+#print axioms Rotor.ParityTV.tvNumerator_formula
+#print axioms Rotor.ParityTV.tvNumerator_plus_hidden
+#print axioms Rotor.ParityTV.zero_query
+#print axioms Rotor.ParityTV.full_query
+#print axioms Rotor.ParityTV.hidden_mono_budget
+#print axioms Rotor.ParityTV.revealed_anti_budget
+#print axioms Rotor.ParityTV.batch_hidden_mono
+#print axioms Rotor.ParityTV.tvNumerator_anti_budget
+#print axioms Rotor.ParityTV.tvNumerator_zero_query
+#print axioms Rotor.ParityTV.tvNumerator_full_query

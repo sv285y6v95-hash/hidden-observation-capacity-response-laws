@@ -11,3 +11,7 @@ ArXiv source archives:
 arxiv-source/01-hidden-induced-observations.tar.gz
 arxiv-source/02-response-laws.tar.gz
 arxiv-source/03-deletion-decks.tar.gz
+
+Formal verification status: docs/formalization/STATUS.md
+The current release passes 98 Lean source-file replays and 206 named axiom reports.
+Reproduction: python3 code/verify_lean.py --with-tables
