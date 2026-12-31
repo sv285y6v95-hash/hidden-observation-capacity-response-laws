@@ -29,4 +29,4 @@ The PDFs were compiled locally with Tectonic and checked for page structure, emb
 
 The author line is `Ben Teng`. No license is granted by this package. Choose a GitHub license before public release if reuse rights should be granted.
 
-No external upload has been performed by this preparation.
+The public GitHub repository for this release is available at https://github.com/sv285y6v95-hash/hidden-observation-capacity-response-laws. arXiv submission remains subject to the account's category endorsement and submission workflow.
