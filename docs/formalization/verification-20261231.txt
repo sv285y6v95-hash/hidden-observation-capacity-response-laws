@@ -1,0 +1,13 @@
+PASS geometry, involutions, and seven exact unmarked spectral terms
+PASS spectral marked D14 term (12,-6)
+PASS bridge symmetries as formal coefficient counts
+PASS both end responses asymmetric in all six binary rows
+PASS all 48 exact binary transfer initials
+PASS  |  48 binary matrices and 8 spectral terms agree with Tables.lean
+TreeLaw  |  78 sources  |  building
+TreeLaw audit passed (77 modules, 1943 declarations, 1222 theorem declarations)  |  145 named reports
+TreeLaw  |  78 modules replayed
+Rotor  |  20 sources  |  building
+Rotor audit passed (19 modules, 1158 declarations, 628 theorem declarations)  |  61 named reports
+Rotor  |  20 modules replayed
+PASS  |  98 Lean files  |  206 named axiom reports

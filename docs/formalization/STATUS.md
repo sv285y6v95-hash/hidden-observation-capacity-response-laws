@@ -30,3 +30,5 @@ The second paper has formal generic-channel, antimatroid, weighted-root, and squ
 The third paper has the abstract seven-coordinate schedule certificate, transport and transfer algebra, the all-parameter recurrence witness, exact hidden-word batch counts, and budget monotonicity. The graph realization and the graph-to-experiment optimality bridge remain separate obligations documented in `THIRD.md`.
 
 The finite parity-count layer also has an exact-integer regression script at `code/observations/tools/check_parity_tv.py`. Its current run checks 1,800 parameter tuples without floating-point arithmetic.
+
+The complete latest run output is preserved in [verification-20261231.txt](verification-20261231.txt).
