@@ -1,0 +1,10 @@
+name = "rotor"
+version = "1.0.0"
+defaultTargets = ["Rotor", "Audit"]
+leanOptions = { warningAsError = true }
+[[lean_lib]]
+name = "Rotor"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Audit"]

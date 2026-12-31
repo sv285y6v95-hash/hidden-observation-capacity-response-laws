@@ -94,6 +94,9 @@ def check_initial(w,k,d,A):
     if w=='cut':
         assert A==sp.diag(A[0,0],0,A[2,2]) and abs(A[2,2])>abs(A[0,0])>0,(w,k,d,A)
 def graph_checks():
+    if not __debug__:
+        raise RuntimeError("The certificate requires Python assertions. Omit -O.")
+    spectral = {}
     for k in KEYS:
         (edges,ports),flip=catalog(k)
         g=nx.Graph(edges)
@@ -104,7 +107,8 @@ def graph_checks():
         assert all(flip[flip[i]]==i and g.degree(i)+int(i in ports)<=3 for i in g)
         assert all(g.has_edge(flip[i],flip[j]) for i,j in edges)
         if k!='D':
-            assert first(det_odd((edges,ports)))==REF[k],(k,first(det_odd((edges,ports))))
+            spectral[k] = first(det_odd((edges,ports)))
+            assert spectral[k] == REF[k], (k, spectral[k])
     print('PASS geometry, involutions, and seven exact unmarked spectral terms',flush=True)
     # Work modulo no polynomial in the small determinant calculation.
     u=sp.Symbol('u')
@@ -115,6 +119,7 @@ def graph_checks():
     K=lift([V*L for V in vs],d5,s5,p5)
     for i,j in product(range(4),repeat=2):
         assert all(sp.expand(K[i,j]).coeff(u,s)==(-6 if i<3 and j==0 and s==12 else 0) for s in range(13))
+    spectral['D'] = (12, int(sp.expand(K[0,0]).coeff(u,12)))
     print('PASS spectral marked D14 term (12,-6)',flush=True)
     for k,cap in CAPS.items():
         full,ind,cut=condition(cap)
@@ -129,8 +134,11 @@ def graph_checks():
         assert X[1]!=X[2],(w,X)
     print('PASS both end responses asymmetric in all six binary rows',flush=True)
 
-def main():
-    graph_checks()
+    return spectral
+
+
+def recompute(verbose=False):
+    spectral = graph_checks()
     results={}
     for w in MODELS:
         results[w]={}
@@ -138,7 +146,17 @@ def main():
             j,A=operators(w,k)
             check_initial(w,k,j,A)
             results[w][k]=[j,[int(x) if sp.denom(x)==1 else str(x) for x in A]]
-            print(w,k,j,*list(A),flush=True)
-    Path('logs/initials.json').write_text(json.dumps(results,indent=1)+'\n')
+            if verbose:
+                print(w,k,j,*list(A),flush=True)
     print('PASS all 48 exact binary transfer initials',flush=True)
-if __name__=='__main__':main()
+    return results, spectral
+
+
+def main():
+    results, _ = recompute(verbose=True)
+    Path("logs").mkdir(exist_ok=True)
+    Path('logs/initials.json').write_text(json.dumps(results,indent=1)+'\n')
+
+
+if __name__ == '__main__':
+    main()

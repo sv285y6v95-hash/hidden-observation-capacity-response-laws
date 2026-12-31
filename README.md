@@ -13,9 +13,17 @@ This release contains three related English manuscripts and their source files. 
 - `code/` contains the local reproducibility and Lean material used by the manuscripts.
 - `docs/` contains the claim map, priority boundary, and verification checklist.
 
-## GitHub use
+## Reproducing the formal checks
 
-Upload this directory as a repository root. The PDFs are included for convenient reading. The source files and reproducibility code are included for inspection.
+With Git, Python 3 and Lean's toolchain manager Elan installed, run the following from the repository root.
+
+```sh
+python3 code/verify_lean.py
+```
+
+The command builds both pinned projects, runs all eight auxiliary checks and both axiom audits, and asks Lean's kernel to replay every local module. The [verification guide](docs/VERIFICATION.md) also explains how to regenerate the finite matrices from graph edges and compare them with the Lean input.
+
+The formal proofs cover specific parts of the three articles. The [scope and hypotheses](code/trees/FORMALIZATION_SCOPE.md) distinguish these results from the arguments that still require mathematical review.
 
 ## arXiv use
 
@@ -23,7 +31,7 @@ Submit one archive from `arxiv-source/` per arXiv submission. Paper I has a main
 
 ## Local verification
 
-The PDFs were compiled locally with Tectonic and checked for page structure, embedded fonts, links, and common AI-trace strings. The source archives were extracted and compiled again after packaging.
+The PDFs were compiled locally with Tectonic and checked for page structure, embedded fonts and links. The source archives were extracted and compiled again after packaging.
 
 ## Authorship and license
 
