@@ -32,3 +32,5 @@ The third paper has the abstract seven-coordinate schedule certificate, transpor
 The finite parity-count layer also has an exact-integer regression script at `code/observations/tools/check_parity_tv.py`. Its current run checks 1,800 parameter tuples without floating-point arithmetic.
 
 The complete latest run output is preserved in [verification-20261231.txt](verification-20261231.txt).
+
+The Paper I source has been corrected so the stability lemma fixes the flip coordinate `f` while summing over response coordinates `e`. The earlier varying-flip reading is recorded as a Lean-verified counterexample in `TreeLaw.Capacity.Diagonal.counterexample`.

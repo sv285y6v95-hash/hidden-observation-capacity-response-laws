@@ -8,5 +8,7 @@
 | One-parity refinement preserves the critical limit | Main Section 7, supplement Section 6, finite decoder tests | Written asymptotic proof plus finite tests |
 | Slowly growing witness bit threshold | Main Section 6 and supplement Section 6 | Uniformity argument, not Lean formalized |
 | Lean verifies the full asymptotic theorem | `FORMALIZATION_SCOPE.md` | Not claimed. Only finite algebraic layer is verified |
+| Corrected fixed-flip stability estimate | `TreeLaw.Capacity.Channel.stability` and the corrected manuscript statement | Lean-verified finite inequality |
+| Original varying-flip diagonal reading of the stability estimate | `TreeLaw.Capacity.Diagonal.counterexample` | Strictly false, retained only as a documented counterexample |
 | Absolute worldwide priority | Priority audit | Not claimed |
 | Acceptance by a particular journal | Submission package | Not claimed |
