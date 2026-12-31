@@ -1,10 +1,10 @@
 # 论文原文与 Lean 证明逐项对照
 
-核对基准为 [GitHub 的 9a33a24 版本](https://github.com/sv285y6v95-hash/hidden-observation-capacity-response-laws/tree/9a33a240dc2f76e21e14d94a15c3a3d0597b9e04)。以下是扩展前的清点。源文件链接指向本地保留的论文。只把正文及补充材料中明确写成 theorem、proposition、lemma 或 corollary 的条目列入，共 18 条，其中 6 条是 theorem。正文与补充材料同题的条目保留各自位置，因假设和量词可能不同。没有对这些条目按个数取平均，也没有把未编号的数学论断当作已证明。
+核对基准为 [GitHub 的 e60fc03 版本](https://github.com/sv285y6v95-hash/hidden-observation-capacity-response-laws/tree/e60fc03)。以下是扩展前的清点。源文件链接指向本地保留的论文。只把正文及补充材料中明确写成 theorem、proposition、lemma 或 corollary 的条目列入，共 18 条，其中 6 条是 theorem。正文与补充材料同题的条目保留各自位置，因假设和量词可能不同。没有对这些条目按个数取平均，也没有把未编号的数学论断当作已证明。
 
 ## 第一篇
 
-[正文](../three-paper-release-v1/papers/01-hidden-induced-observations/main.tex) · [补充材料](../three-paper-release-v1/papers/01-hidden-induced-observations/supplement.tex)
+[正文](../../papers/01-hidden-induced-observations/main.tex) · [补充材料](../../papers/01-hidden-induced-observations/supplement.tex)
 
 | 编号与原文行 | 陈述 | 已有证据 | 仍需证明或修正 |
 |---|---|---|---|
@@ -20,7 +20,7 @@
 
 ## 第二篇
 
-[正文](../three-paper-release-v1/papers/02-response-laws/main.tex)
+[正文](../../papers/02-response-laws/main.tex)
 
 | 编号与原文行 | 陈述 | 已有证据 | 仍需证明或修正 |
 |---|---|---|---|
@@ -31,7 +31,7 @@
 
 ## 第三篇
 
-[七坐标](../three-paper-release-v1/papers/03-deletion-decks/profile.tex) · [转移](../three-paper-release-v1/papers/03-deletion-decks/transport.tex) · [直接链](../three-paper-release-v1/papers/03-deletion-decks/rotor.tex) · [重复观测](../three-paper-release-v1/papers/03-deletion-decks/observations.tex)
+[七坐标](../../papers/03-deletion-decks/profile.tex) · [转移](../../papers/03-deletion-decks/transport.tex) · [直接链](../../papers/03-deletion-decks/rotor.tex) · [重复观测](../../papers/03-deletion-decks/observations.tex)
 
 | 编号与原文行 | 陈述 | 已有证据 | 仍需证明或修正 |
 |---|---|---|---|

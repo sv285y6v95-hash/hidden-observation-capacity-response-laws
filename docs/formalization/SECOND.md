@@ -1,6 +1,6 @@
 # 第二篇的逐项核验
 
-以下结论对应 [原稿](../three-paper-release-v1/papers/02-response-laws/main.tex) 的编号。Lean 的命名空间分别是 `TreeLaw.Generic` 和 `TreeLaw.Nested`。原稿和已发布代码保留原样。
+以下结论对应 [原稿](../../papers/02-response-laws/main.tex) 的编号。Lean 的命名空间分别是 `TreeLaw.Generic` 和 `TreeLaw.Nested`。原稿和已发布代码保留原样。
 
 ## II.1 和 II.2　带权根树
 

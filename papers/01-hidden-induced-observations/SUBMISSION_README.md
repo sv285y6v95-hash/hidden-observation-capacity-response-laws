@@ -5,7 +5,7 @@
 - `main.pdf` is the primary manuscript.
 - `main.tex` is the source.
 - `figures/` contains the generated vector figure and the plotting script.
-- `supplement_build/supplement.pdf` contains the expanded proof bookkeeping.
+- `supplement.pdf` contains the expanded proof bookkeeping.
 - `supplement.tex` is the source of the supplement.
 
 ## Mathematical scope
@@ -24,7 +24,7 @@ The paper does not claim worldwide priority. It reports a targeted comparison wi
 
 ## Reproducibility
 
-The relevant scripts are under `research/trees/`. The main finite checks are `capacity.py`, `capacity_table.py`, `digit_probe.py`, `sparse.py`, and `sparse_code.py`. The Lean package is under `research/trees/lean/`. The build log and formalization boundary are retained beside the source.
+The relevant scripts are under `code/trees/`. The main finite checks are `capacity.py`, `capacity_table.py`, `digit_probe.py`, `sparse.py`, and `sparse_code.py`. The Lean package is under `code/trees/lean/`. The build log and formalization boundary are retained beside the source.
 
 ## Author and disclosure
 

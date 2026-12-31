@@ -2,7 +2,7 @@
 
 ## GitHub
 
-Create an empty repository and upload the contents of `three-paper-release-v1/` as the repository root. Keep the three directories under `papers/` unchanged. The top-level PDFs are intended for readers who do not need to compile TeX.
+Create an empty repository and upload the contents of this package as the repository root. Keep the three directories under `papers/` unchanged. The top-level PDFs are intended for readers who do not need to compile TeX.
 
 The repository contains no compiled Lean cache. A fresh Lean build will create local `.lake` files that are ignored by `.gitignore`.
 
