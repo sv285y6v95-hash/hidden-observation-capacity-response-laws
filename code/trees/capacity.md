@@ -1,0 +1,1 @@
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíë½N‹Z–‹­¦ëeŠw¬ÔŒQ¡”ÁÉ•¥Í¥½»ŠMÍ…µÁ±”ÕÉÙ”™½È¡¥‘‘•¸¥¹‘Õ•½‰Í•ÉÙ…Ñ¥½¹Ì()	•¸Q•¹œ¸Q¡¥Ì¥Ì„¹•ÜÕ¹¥™¥•ÁÉ½½˜°ÍÕÁ•ÉÍ•‘¥¹œÑ¡”É•ÍÑÉ¥Ñ•ÑÉ…¹Í¥Ñ¥½¸…¹¹½¹ÍÓ­úöÚ$z{-®éÜj×is bounded, uniform truncation of the mask to r rather than maximization is asymptotically equally good. One parity on a chosen r-set remains enough.

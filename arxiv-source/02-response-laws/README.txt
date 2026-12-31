@@ -1,0 +1,1 @@
+Compile main.tex. This paper is self-contained.

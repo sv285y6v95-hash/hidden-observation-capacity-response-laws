@@ -1,0 +1,1 @@
+Compile main.tex for the primary manuscript. Compile supplement.tex for the supplementary proof details. The two files are independent TeX documents and share no local files beyond the figures directory.

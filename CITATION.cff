@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Three Mathematical Papers on Local Observations and Hidden Structure"
+authors:
+  - family-names: Teng
+    given-names: Ben
+message: "If you use this release, cite the specific manuscript or manuscripts used."
+type: software
+date-released: 2026-12-31

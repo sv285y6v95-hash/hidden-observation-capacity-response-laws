@@ -1,0 +1,1 @@
+Compile main.tex. The section files and figures directory are required by the main source.

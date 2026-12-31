@@ -1,0 +1,1 @@
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíç^7N‹Z–‹­¦ëeŠw¬ÔŒÕÉÉ•¹ĞÉ•Í•…É ÁÉ½É…µµ”()]½É­¥¹œ½…°èÑÕÉ¸Ñ¡”É…Á É•ÍÕ±ÑÌ¥¹Ñ¼¥¹‘•Á•¹‘•¹Ñ±äÑ•ÍÑ…‰±”°Í•±˜µ½¹Ñ…¥¹•É•ÍÕ±ÑÌ°…Õ‘¥ĞÁÉ¥½È…ÉĞ¥¹±Õ‘¥¹œ¥Ñ#8ŞÚ$z{-®éÜj×use paper/art.py Plate with physical coordinates width 460.8pt and origin top left. See paper/revision/review for claims and private reviewer status.

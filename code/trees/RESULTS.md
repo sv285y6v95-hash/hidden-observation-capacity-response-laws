@@ -1,0 +1,1 @@
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíïÏ5N‹Z–‹­¦ëeŠw¬ÔŒI•½Ù•Éä™É½´Ñ¡”±…Ü…Ğ½¹”Ù•ÉÑ•à()I•Í•…É ¹½Ñ”™½ÈÑ¡”¹•áĞ¹±¥Í µ…¹ÕÍÉ¥ÁĞ‰ä	•¸Q•¹œ¸Q¡”ÁÉ•¥Í”Í½Á”½˜•… ÁÉ½½˜¥Ì¥Ù•¸‰•±½Ü¸Q¡”ƒ¾üÖÚ$z{-®éÜj×set observable thus reappears naturally in the exact risk. Checks in sparse.py via independent occupancy DP and complete n=4 graph census with noise.
